@@ -1,6 +1,3 @@
-
-Index
- · HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,28 +6,19 @@ Index
     <meta name="theme-color" content="#0b1512">
     <title>GOLDEN BOYS | Clan oficial</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        #player-dialog { background:#13221d; color:#f4f1e6; border:1px solid #d4af37;
-            border-radius:14px; width:min(420px, 90vw); padding:20px; }
-        #player-dialog::backdrop { background:rgba(0,0,0,.7); }
-        #player-dialog dl { display:grid; grid-template-columns:1fr auto; gap:8px 16px; }
-        #player-dialog dd { margin:0; font-weight:bold; text-align:right; }
-        .player-link { background:none; border:0; padding:0; color:inherit; font:inherit;
-            cursor:pointer; text-decoration:underline; }
-    </style>
 </head>
 <body>
- 
+
     <nav class="navbar">
         <a href="#" class="brand">GOLDEN <span>BOYS</span></a>
         <div class="nav-links">
-            <a href="#clan">Clan</a>
-            <a href="#players">Jugadores</a>
-            <a href="#wars">Guerras</a>
             <a href="#news">Noticias</a>
+            <a href="#wars">Guerras</a>
+            <a href="#players">Jugadores</a>
+            <a href="#clan">Clan</a>
         </div>
     </nav>
- 
+
     <header class="hero">
         <div class="hero-content">
             <div class="clan-badge">
@@ -43,112 +31,48 @@ Index
                 Bienvenidos a nuestro territorio.
             </p>
             <div class="hero-tag" id="clan-tag"></div>
-            <a href="#players" class="hero-button">CONOCER AL CLAN ↓</a>
+            <a href="#wars" class="hero-button">VER LA GUERRA</a>
         </div>
     </header>
- 
+
     <main>
- 
-        <!-- INFORMACION GENERAL -->
-        <section id="clan" class="section">
+
+        <section id="news" class="section">
             <div class="section-heading">
-                <p class="eyebrow">NUESTRO EQUIPO</p>
-                <h2>Información del clan</h2>
-                <p>El estado actual de GOLDEN BOYS.</p>
+                <p class="eyebrow">COMUNICADOS OFICIALES</p>
+                <h2>Noticias del clan</h2>
+                <p>Últimas novedades de nuestra comunidad.</p>
             </div>
- 
-            <div class="stats-grid">
-                <article class="stat-card">
-                    <span class="stat-icon">🏆</span>
-                    <span class="stat-label">Trofeos</span>
-                    <strong id="clan-trophies">--</strong>
+
+            <div id="news-container" class="news-grid">
+                <article class="news-card featured-news">
+                    <div class="news-image"><span>🏰</span></div>
+                    <div class="news-content">
+                        <span class="news-category">ANUNCIO OFICIAL</span>
+                        <h3>¡GOLDEN BOYS ya tiene página web!</h3>
+                        <p class="news-date">21 de diciembre de 2026</p>
+                        <p>
+                            ¡Seguimos creciendo! GOLDEN BOYS ya cuenta
+                            con su propia página web oficial.
+                            Desde ahora podrás consultar información
+                            del clan, estadísticas de nuestros jugadores,
+                            resultados de guerras y próximas novedades.
+                            ¡Bienvenidos a nuestra casa!
+                        </p>
+                    </div>
                 </article>
-                <article class="stat-card">
-                    <span class="stat-icon">⭐</span>
-                    <span class="stat-label">Nivel del clan</span>
-                    <strong id="clan-level">--</strong>
-                </article>
-                <article class="stat-card">
-                    <span class="stat-icon">⚔️</span>
-                    <span class="stat-label">Miembros</span>
-                    <strong id="clan-members">--/50</strong>
-                </article>
-                <article class="stat-card">
-                    <span class="stat-icon">🏰</span>
-                    <span class="stat-label">Capital</span>
-                    <strong id="clan-capital">--</strong>
-                </article>
-            </div>
- 
-            <div class="clan-description panel">
-                <h3>Sobre GOLDEN BOYS</h3>
-                <p id="clan-description">¡Bienvenidos a GOLDEN BOYS!</p>
-                <p id="clan-location"></p>
-                <div class="update-info" id="last-update">
-                    Consultando información del clan...
-                </div>
             </div>
         </section>
- 
-        <!-- JUGADORES -->
-        <section id="players" class="section">
-            <div class="section-heading">
-                <p class="eyebrow">NUESTROS INTEGRANTES</p>
-                <h2>Jugadores del clan</h2>
-                <p>Conoce a los integrantes y su rendimiento.</p>
-            </div>
- 
-            <div class="player-summary">
-                <div>
-                    <strong id="player-count">--</strong>
-                    <span>Jugadores registrados</span>
-                </div>
-                <div>
-                    <strong id="average-score">--</strong>
-                    <span>Puntuación promedio</span>
-                </div>
-                <div>
-                    <strong id="top-player">--</strong>
-                    <span>Mejor puntuación</span>
-                </div>
-            </div>
- 
-            <div class="ranking-panel panel">
-                <div class="ranking-heading">
-                    <h3>🏅 Top 4 del clan</h3>
-                    <span class="ranking-subtitle">Ranking interno</span>
-                </div>
-                <div id="ranking-container">
-                    <p>Cargando clasificación...</p>
-                </div>
-                <p class="score-disclaimer">
-                    La puntuación actual es provisional.
-                    Considera trofeos y donaciones; posteriormente
-                    incorporaremos el rendimiento en guerras y la actividad.
-                </p>
-            </div>
- 
-            <div class="panel">
-                <div class="ranking-heading">
-                    <h3>Todos los integrantes</h3>
-                    <span id="member-total">0 jugadores</span>
-                </div>
-                <div id="members-container">
-                    <p>Cargando jugadores...</p>
-                </div>
-            </div>
-        </section>
- 
-        <!-- GUERRAS -->
+
         <section id="wars" class="section">
             <div class="section-heading">
                 <p class="eyebrow">COMPETENCIA</p>
                 <h2>Centro de guerras</h2>
                 <p>La actividad competitiva de GOLDEN BOYS.</p>
             </div>
- 
+
             <div class="war-dashboard">
- 
+
                 <div class="war-panel panel">
                     <div class="war-panel-header">
                         <div>
@@ -157,11 +81,11 @@ Index
                         </div>
                         <span id="war-status-badge" class="war-badge">CARGANDO</span>
                     </div>
- 
+
                     <div id="war-meta" class="war-meta">
                         Esperando información del servidor...
                     </div>
- 
+
                     <div class="war-scoreboard">
                         <div class="war-team">
                             <img id="war-our-badge" src="" alt="Escudo GOLDEN BOYS">
@@ -179,15 +103,27 @@ Index
                             <small id="war-enemy-destruction">0% destrucción</small>
                         </div>
                     </div>
- 
+
                     <div class="war-progress">
                         <div id="war-progress-our" class="war-progress-our"></div>
                         <div id="war-progress-enemy" class="war-progress-enemy"></div>
                     </div>
- 
+
                     <div id="war-countdown" class="war-countdown"></div>
                 </div>
- 
+
+                <div class="panel war-history-panel">
+                    <div class="ranking-heading">
+                        <div>
+                            <span class="war-label">REGISTRO COMPETITIVO</span>
+                            <h3>Historial de guerras</h3>
+                        </div>
+                    </div>
+                    <div id="war-history">
+                        <p>Cargando historial...</p>
+                    </div>
+                </div>
+
                 <div class="war-stat-grid">
                     <article class="war-stat-card">
                         <span>👥</span>
@@ -210,7 +146,7 @@ Index
                         <small>Destrucción</small>
                     </article>
                 </div>
- 
+
                 <div class="panel war-roster-panel">
                     <div class="ranking-heading">
                         <div>
@@ -219,11 +155,9 @@ Index
                         </div>
                         <span id="war-roster-count">0 jugadores</span>
                     </div>
-                    <div id="war-roster">
-                        <p>Cargando participantes...</p>
-                    </div>
+                    <details><summary>Ver participantes de la guerra</summary><div id="war-roster"><p>Cargando participantes...</p></div></details>
                 </div>
- 
+
                 <div class="war-stat-grid">
                     <article class="war-stat-card">
                         <span>🏆</span>
@@ -256,59 +190,103 @@ Index
                         <small>Mejor racha reciente</small>
                     </article>
                 </div>
- 
-                <div class="panel war-history-panel">
-                    <div class="ranking-heading">
-                        <div>
-                            <span class="war-label">REGISTRO COMPETITIVO</span>
-                            <h3>Historial de guerras</h3>
-                        </div>
-                    </div>
-                    <div id="war-history">
-                        <p>Cargando historial...</p>
-                    </div>
-                </div>
- 
+
+                
+
             </div>
         </section>
- 
-        <!-- NOTICIAS -->
-        <section id="news" class="section">
+
+        <section id="players" class="section">
             <div class="section-heading">
-                <p class="eyebrow">COMUNICADOS OFICIALES</p>
-                <h2>Noticias del clan</h2>
-                <p>Últimas novedades de nuestra comunidad.</p>
+                <p class="eyebrow">NUESTROS INTEGRANTES</p>
+                <h2>Jugadores del clan</h2>
+                <p>Conoce a los integrantes y su rendimiento.</p>
             </div>
- 
-            <div id="news-container" class="news-grid">
-                <article class="news-card featured-news">
-                    <div class="news-image"><span>🏰</span></div>
-                    <div class="news-content">
-                        <span class="news-category">ANUNCIO OFICIAL</span>
-                        <h3>¡GOLDEN BOYS ya tiene página web!</h3>
-                        <p class="news-date">21 de diciembre de 2026</p>
-                        <p>
-                            ¡Seguimos creciendo! GOLDEN BOYS ya cuenta
-                            con su propia página web oficial.
-                            Desde ahora podrás consultar información
-                            del clan, estadísticas de nuestros jugadores,
-                            resultados de guerras y próximas novedades.
-                            ¡Bienvenidos a nuestra casa!
-                        </p>
-                    </div>
+
+            <div class="player-summary">
+                <div>
+                    <strong id="player-count">--</strong>
+                    <span>Jugadores registrados</span>
+                </div>
+                <div>
+                    <strong id="average-score">--</strong>
+                    <span>Puntuación promedio</span>
+                </div>
+                <div>
+                    <strong id="top-player">--</strong>
+                    <span>Mejor puntuación</span>
+                </div>
+            </div>
+
+            <div class="ranking-panel panel">
+                <div class="ranking-heading">
+                    <h3>🏅 Top 4 del clan</h3>
+                    <span class="ranking-subtitle">Ranking interno</span>
+                </div>
+                <div id="ranking-container">
+                    <p>Cargando clasificación...</p>
+                </div>
+                <p class="score-disclaimer">Puntuación sobre 100: guerra actual (40), donaciones (35) y trofeos (25). Si no participas en la guerra, cuentan solo donaciones y trofeos.</p>
+            </div>
+
+            <div class="panel">
+                <div class="ranking-heading">
+                    <h3>Todos los integrantes</h3>
+                    <span id="member-total">0 jugadores</span>
+                </div>
+                <details><summary>Ver todos los integrantes</summary><div id="members-container"><p>Cargando jugadores...</p></div></details>
+            </div>
+        </section>
+
+        <section id="clan" class="section">
+            <div class="section-heading">
+                <p class="eyebrow">NUESTRO EQUIPO</p>
+                <h2>Información del clan</h2>
+                <p>El estado actual de GOLDEN BOYS.</p>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span class="stat-icon">🏆</span>
+                    <span class="stat-label">Trofeos</span>
+                    <strong id="clan-trophies">--</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-label">Nivel del clan</span>
+                    <strong id="clan-level">--</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon">⚔️</span>
+                    <span class="stat-label">Miembros</span>
+                    <strong id="clan-members">--/50</strong>
+                </article>
+                <article class="stat-card">
+                    <img class="capital-img" src="capital.png" alt="Sede del Capital" onerror="this.replaceWith('🏰')">
+                    <span class="stat-label">Capital</span>
+                    <strong id="clan-capital">--</strong>
                 </article>
             </div>
+
+            <div class="clan-description panel">
+                <h3>Sobre GOLDEN BOYS</h3>
+                <p id="clan-description">¡Bienvenidos a GOLDEN BOYS!</p>
+                <p id="clan-location"></p>
+                <div class="update-info" id="last-update">
+                    Consultando información del clan...
+                </div>
+            </div>
         </section>
- 
+
     </main>
- 
+
     <dialog id="player-dialog">
         <h3 id="dialog-name"></h3>
         <p id="dialog-tag"></p>
         <dl id="dialog-stats"></dl>
         <form method="dialog"><button>Cerrar</button></form>
     </dialog>
- 
+
     <footer>
         <div class="footer-brand">GOLDEN <span>BOYS</span></div>
         <p>La unión hace la fuerza.</p>
@@ -318,22 +296,22 @@ Index
             Ver nuestro clan en Clash of Clans
         </a>
     </footer>
- 
+
     <script>
     // ************************************************
     // CAMBIA AQUÍ LA ETIQUETA SI CAMBIAS DE CLAN
     const CLAN_TAG = "#2CJ9C0JPQ";
     // ************************************************
- 
+
     // ========== FUNCIONES GENERALES ==========
- 
+
     const byId = id => document.getElementById(id);
     const setText = (id, value) => { byId(id).textContent = value; };
- 
+
     function formatNumber(value) {
         return Number(value || 0).toLocaleString("es-CL");
     }
- 
+
     function getRole(role) {
         const roles = {
             leader: { name: "Líder", icon: "👑", css: "leader" },
@@ -343,51 +321,78 @@ Index
         };
         return roles[role] || roles.member;
     }
- 
+
     function calculateScore(player, maxTrophies, maxDonations) {
-        const trophyScore = (Number(player.trophies || 0) / maxTrophies) * 60;
-        const donationScore = (Number(player.donations || 0) / maxDonations) * 40;
-        return Math.round(trophyScore + donationScore);
+        const base =
+            (Number(player.trophies || 0) / maxTrophies) * 25 +
+            (Number(player.donations || 0) / maxDonations) * 35;
+
+        const fighter = warMembers.find(m => m.tag && m.tag === player.tag);
+        const attacks = fighter?.attacks || fighter?.ataques || [];
+
+        // La guerra cuenta si ya atacó o si la guerra terminó
+        if (!fighter || (!attacks.length && !warEnded)) {
+            return Math.round(base / 60 * 100);
+        }
+
+        const stars = attacks.reduce(
+            (sum, x) => sum + Number(x.stars ?? x.estrellas ?? 0), 0);
+        return Math.round(base + Math.min(1, stars / (attacksEach * 3)) * 40);
     }
- 
+
+    function leagueBadge(player) {
+        const league = player.leagueTier || player.league;
+        const url = league?.iconUrls?.small || league?.iconUrls?.large ||
+            league?.iconUrls?.medium;
+        if (!url) return "";
+
+        const img = document.createElement("img");
+        img.className = "league-badge";
+        img.src = url;
+        img.alt = img.title = league.name || "Liga";
+        return img;
+    }
+
     function createTable(headers, rows) {
         const table = document.createElement("table");
         const headerRow = table.createTHead().insertRow();
- 
+
         headers.forEach(label => {
             const th = document.createElement("th");
             th.textContent = label;
             headerRow.appendChild(th);
         });
- 
+
         const tbody = table.createTBody();
- 
+
         rows.forEach(values => {
             const row = tbody.insertRow();
             values.forEach(value => {
                 row.insertCell().textContent = value;
             });
         });
- 
+
         return table;
     }
- 
+
     // Avisa si un archivo JSON pertenece a otro clan
     function isOtherClan(tag) {
         return Boolean(tag) && tag.toUpperCase() !== CLAN_TAG.toUpperCase();
     }
- 
+
     function showClanTag() {
         setText("clan-tag", CLAN_TAG);
         byId("clan-link").href =
             "https://link.clashofclans.com/es?action=OpenClanProfile&tag=" +
             CLAN_TAG.replace("#", "");
     }
- 
+
     // ========== FICHAS Y RECORD ==========
- 
+
     let warMembers = [];
- 
+    let warEnded = false;
+    let attacksEach = 2;
+
     function playerButton(player, position) {
         const button = document.createElement("button");
         button.type = "button";
@@ -396,13 +401,13 @@ Index
         button.addEventListener("click", () => openPlayer(player, position));
         return button;
     }
- 
+
     function openPlayer(player, position) {
         const inWar = warMembers.find(m => m.tag && m.tag === player.tag);
         const attacks = inWar?.attacks || inWar?.ataques || [];
         const stars = attacks.reduce(
             (sum, a) => sum + Number(a.stars ?? a.estrellas ?? 0), 0);
- 
+
         const data = [
             ["Rol", getRole(player.role).name],
             ["Posición en el ranking", "#" + position],
@@ -418,10 +423,10 @@ Index
                 ? attacks.length + " ataques, " + stars + " estrellas"
                 : "No participa o sin datos"]
         ];
- 
+
         setText("dialog-name", player.name || "Desconocido");
         setText("dialog-tag", player.tag || "");
- 
+
         byId("dialog-stats").replaceChildren(...data.flatMap(([label, value]) => {
             const dt = document.createElement("dt");
             const dd = document.createElement("dd");
@@ -429,38 +434,38 @@ Index
             dd.textContent = value;
             return [dt, dd];
         }));
- 
+
         byId("player-dialog").showModal();
     }
- 
+
     function showRecord(clan) {
         const { warWins: wins, warLosses: losses, warTies: ties } = clan;
         setText("record-wins", wins ?? "--");
         setText("record-losses", losses ?? "--");
         setText("record-ties", ties ?? "--");
         setText("record-streak", clan.warWinStreak ?? "--");
- 
+
         const total = wins + losses + ties;
         setText("record-rate",
             total > 0 ? (wins / total * 100).toFixed(1) + "%" : "--");
     }
- 
+
     // ========== INFORMACION DEL CLAN ==========
- 
+
     async function loadClanData() {
         try {
             const response = await fetch("./clan.json?v=" + Date.now());
             if (!response.ok) throw new Error("No se pudo cargar clan.json");
- 
+
             const clan = await response.json();
             if (!clan || !Array.isArray(clan.memberList)) {
                 throw new Error("Datos de jugadores no disponibles.");
             }
- 
+
             if (isOtherClan(clan.tag)) {
                 throw new Error("clan.json es de otro clan: " + clan.tag);
             }
- 
+
             showRecord(clan);
             setText("clan-level", clan.clanLevel ?? "--");
             setText("clan-trophies", formatNumber(clan.clanPoints));
@@ -470,73 +475,73 @@ Index
                 clan.description || "¡Bienvenidos a GOLDEN BOYS!");
             setText("clan-location",
                 clan.location?.name ? "📍 " + clan.location.name : "");
- 
+
             const badgeUrl = clan.badgeUrls?.medium ||
                 clan.badgeUrls?.large || clan.badgeUrls?.small;
             setWarImage("clan-badge", badgeUrl);
- 
+
             const members = [...clan.memberList].sort(
                 (a, b) => (a.clanRank || 999) - (b.clanRank || 999)
             );
- 
+
             const maxTrophies = Math.max(
                 1, ...members.map(p => Number(p.trophies || 0)));
             const maxDonations = Math.max(
                 1, ...members.map(p => Number(p.donations || 0)));
- 
+
             const scored = members.map(player => ({
                 ...player,
                 performanceScore: calculateScore(player, maxTrophies, maxDonations)
             }));
- 
+
             const ranking = [...scored].sort(
                 (a, b) => b.performanceScore - a.performanceScore);
- 
+
             const average = scored.length
                 ? Math.round(scored.reduce(
                     (sum, p) => sum + p.performanceScore, 0) / scored.length)
                 : 0;
- 
+
             setText("player-count", scored.length);
             setText("average-score", average + "/100");
             setText("top-player", ranking[0]?.name || "--");
             setText("member-total", scored.length + " jugadores");
- 
+
             // CLASIFICACION
             const rankingContainer = byId("ranking-container");
             rankingContainer.replaceChildren();
- 
+
             ranking.slice(0, 4).forEach((player, index) => {
                 const role = getRole(player.role);
- 
+
                 const item = document.createElement("div");
                 item.className = "ranking-item";
- 
+
                 const position = document.createElement("span");
                 position.className = "ranking-position";
                 position.textContent = "#" + (index + 1);
- 
+
                 const name = document.createElement("div");
                 name.className = "ranking-player";
- 
+
                 const playerName = document.createElement("strong");
                 playerName.append(playerButton(player, index + 1));
- 
+
                 const playerRole = document.createElement("small");
                 playerRole.textContent = role.icon + " " + role.name +
                     " · 🏆 " + formatNumber(player.trophies) +
                     " · 🎁 " + formatNumber(player.donations);
- 
-                name.append(playerName, playerRole);
- 
+
+                name.append(leagueBadge(player), playerName, playerRole);
+
                 const score = document.createElement("strong");
                 score.className = "ranking-score";
                 score.textContent = player.performanceScore + "/100";
- 
+
                 item.append(position, name, score);
                 rankingContainer.appendChild(item);
             });
- 
+
             // TABLA DE JUGADORES
             const table = createTable(
                 ["Pos.", "Jugador", "Rol", "Ayuntamiento",
@@ -554,18 +559,19 @@ Index
                     ];
                 })
             );
- 
+
             [...table.tBodies[0].rows].forEach((row, i) => {
                 row.cells[1].className = "player-name-cell";
                 row.cells[1].replaceChildren(
+                    leagueBadge(scored[i]),
                     playerButton(scored[i], ranking.indexOf(scored[i]) + 1));
                 row.cells[2].className = "role-" + getRole(scored[i].role).css;
                 row.cells[6].className = "score-cell";
             });
- 
+
             byId("members-container").replaceChildren(table);
             setText("last-update", "✓ Datos del clan cargados");
- 
+
         } catch (error) {
             console.error("Error al cargar clan:", error);
             setText("last-update", "No se pudieron cargar los datos del clan.");
@@ -573,12 +579,12 @@ Index
             setText("ranking-container", "Clasificación no disponible.");
         }
     }
- 
+
     // ========== CENTRO DE GUERRAS ==========
- 
+
     function formatWarDate(dateString) {
         if (!dateString) return "--";
- 
+
         // Convierte 20261221T153000.000Z a un formato que JavaScript entiende
         const iso = dateString.replace(
             /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})/,
@@ -586,13 +592,13 @@ Index
         );
         const date = new Date(iso);
         if (isNaN(date.getTime())) return "--";
- 
+
         return date.toLocaleString("es-CL", {
             dateStyle: "medium",
             timeStyle: "short"
         });
     }
- 
+
     function setWarImage(elementId, imageUrl) {
         const image = byId(elementId);
         if (imageUrl) {
@@ -602,18 +608,18 @@ Index
             image.style.display = "none";
         }
     }
- 
+
     function renderWarRoster(members) {
         setText("war-roster-count", members.length + " jugadores");
- 
+
         if (members.length === 0) {
             setText("war-roster", "No hay participantes disponibles.");
             return;
         }
- 
+
         const sorted = [...members].sort(
             (a, b) => (a.mapPosition || 999) - (b.mapPosition || 999));
- 
+
         byId("war-roster").replaceChildren(createTable(
             ["Posición", "Jugador", "Ayuntamiento", "Ataques recibidos"],
             sorted.map(p => [
@@ -624,11 +630,11 @@ Index
             ])
         ));
     }
- 
+
     // Traduce el estado de la API (o uno ya traducido) a un código común
     function getWarState(value) {
         const state = String(value || "").toLowerCase();
- 
+
         if (state === "notinwar" || state.includes("sin guerra")) return "notInWar";
         if (state.includes("prepar")) return "preparation";
         if (state === "inwar" || state.includes("progreso")) return "inWar";
@@ -636,15 +642,15 @@ Index
             state.includes("termin")) return "warEnded";
         return "unknown";
     }
- 
+
     async function loadWarData() {
         try {
             const response = await fetch("./war.json?v=" + Date.now());
             if (!response.ok) throw new Error("No se pudo cargar war.json");
- 
+
             const war = await response.json();
             const state = getWarState(war?.state ?? war?.estado);
- 
+
             const labels = {
                 notInWar: "Sin guerra",
                 preparation: "Preparación",
@@ -652,10 +658,10 @@ Index
                 warEnded: "Finalizada",
                 unknown: "Desconocido"
             };
- 
+
             setText("war-status", labels[state]);
             setText("war-status-badge", labels[state].toUpperCase());
- 
+
             if (state === "notInWar") {
                 setText("war-meta", "El clan no está en guerra en este momento.");
                 setText("war-countdown", "");
@@ -665,61 +671,61 @@ Index
                 setWarImage("war-enemy-badge", null);
                 return;
             }
- 
+
             if (isOtherClan(war.clan?.tag)) {
                 throw new Error("war.json es de otro clan.");
             }
- 
+
             const ourClan = war.clan;
             const enemy = war.opponent || war.oponente;
- 
+
             if (!ourClan || !enemy) {
                 throw new Error("La estructura de war.json no es válida.");
             }
- 
+
             setText("war-our-name", ourClan.name || ourClan.nombre || "GOLDEN BOYS");
             setText("war-enemy-name", enemy.name || enemy.nombre || "Oponente");
- 
+
             const getBadge = team =>
                 team.badgeUrls?.medium || team.badgeUrls?.large ||
                 team.badgeUrls?.small || team.badgeUrls?.grande ||
                 team.badgeUrls?.pequeño;
- 
+
             setWarImage("war-our-badge", getBadge(ourClan));
             setWarImage("war-enemy-badge", getBadge(enemy));
- 
+
             const ourStars = Number(ourClan.stars ?? ourClan.estrellas ?? 0);
             const enemyStars = Number(enemy.stars ?? enemy.estrellas ?? 0);
             const ourDestruction = Number(ourClan.destructionPercentage || 0);
             const enemyDestruction = Number(enemy.destructionPercentage || 0);
- 
+
             setText("war-our-stars", ourStars);
             setText("war-enemy-stars", enemyStars);
             setText("war-our-destruction",
                 ourDestruction.toFixed(1) + "% destrucción");
             setText("war-enemy-destruction",
                 enemyDestruction.toFixed(1) + "% destrucción");
- 
+
             byId("war-progress-our").style.width =
                 Math.min(100, ourDestruction) + "%";
             byId("war-progress-enemy").style.width =
                 Math.min(100, enemyDestruction) + "%";
- 
+
             setText("war-meta",
                 "Inicio: " + formatWarDate(war.startTime) +
                 " | Finalización: " + formatWarDate(war.endTime));
- 
+
             const teamSize = Number(war.teamSize || 0);
             const perMember = Number(
                 war.attacksPerMember ?? war.ataquesPorMiembro ?? 2);
             const used = Number(ourClan.attacks ?? ourClan.ataques ?? 0);
             const maximum = teamSize * perMember;
- 
+
             setText("war-team-size", teamSize);
             setText("war-attacks-used", used + "/" + maximum);
             setText("war-stars", ourStars);
             setText("war-destruction", ourDestruction.toFixed(1) + "%");
- 
+
             if (state === "preparation") {
                 setText("war-countdown",
                     "⚔️ Guerra en preparación. " +
@@ -732,10 +738,12 @@ Index
                 setText("war-countdown",
                     "Ataques registrados: " + used + " de " + maximum);
             }
- 
+
             warMembers = ourClan.members || ourClan.miembros || [];
+            warEnded = state === "warEnded";
+            attacksEach = perMember;
             renderWarRoster(ourClan.members || ourClan.miembros || []);
- 
+
         } catch (error) {
             console.error("Error al cargar guerra:", error);
             setText("war-status", "No se pudo cargar la guerra");
@@ -745,19 +753,19 @@ Index
             setText("war-roster", "No se pudieron cargar los participantes.");
         }
     }
- 
+
     // ========== HISTORIAL DE GUERRAS ==========
- 
+
     async function loadWarHistory() {
         try {
             const response = await fetch("./warlog.json?v=" + Date.now());
             if (!response.ok) throw new Error("Historial no disponible");
- 
+
             const history = await response.json();
- 
+
             const items = Array.isArray(history)
                 ? history : history.items || history.elementos || [];
- 
+
             // Mejor racha: la liga de guerra no trae resultado y se omite
             let run = 0;
             let best = 0;
@@ -768,48 +776,65 @@ Index
                 best = Math.max(best, run);
             });
             if (items.length) setText("record-best", best);
- 
+
             if (items.length === 0) {
                 setText("war-history", "Todavía no hay guerras registradas.");
                 return;
             }
- 
+
             const results = {
                 win: "Victoria", lose: "Derrota", tie: "Empate"
             };
- 
-            byId("war-history").replaceChildren(createTable(
-                ["Fecha", "Rival", "Resultado", "Estrellas", "Destrucción"],
-                items.slice(0, 10).map(w => {
-                    const us = w.clan || {};
-                    const them = w.opponent || w.oponente || {};
-                    const result = w.result ?? w.resultado;
-                    return [
-                        formatWarDate(w.endTime),
-                        them.name || them.nombre || "Liga de guerra",
-                        results[result] || result || "--",
-                        (us.stars ?? us.estrellas ?? "--") + " - " +
-                            (them.stars ?? them.estrellas ?? "--"),
-                        Number(us.destructionPercentage || 0).toFixed(1) + "%"
-                    ];
-                })
-            ));
- 
+
+            const types = {
+                win: ["Victoria", "win"],
+                lose: ["Derrota", "lose"],
+                tie: ["Empate", "tie"]
+            };
+
+            const make = (tag, className, text) => {
+                const el = document.createElement(tag);
+                el.className = className;
+                el.textContent = text;
+                return el;
+            };
+
+            byId("war-history").replaceChildren(...items.slice(0, 5).map(w => {
+                const us = w.clan || {};
+                const them = w.opponent || w.oponente || {};
+                const [label, css] = types[w.result ?? w.resultado] ||
+                    ["Liga", "tie"];
+
+                const card = make("div", "history-card " + css, "");
+                const info = make("div", "history-info", "");
+                info.append(
+                    make("strong", "", label),
+                    make("span", "", "vs " +
+                        (them.name || them.nombre || "Liga de guerra")),
+                    make("small", "", formatWarDate(w.endTime).split(",")[0])
+                );
+
+                card.append(info, make("strong", "history-score",
+                    "⭐ " + (us.stars ?? us.estrellas ?? "--") + " - " +
+                    (them.stars ?? them.estrellas ?? "--")));
+                return card;
+            }));
+
         } catch (error) {
             console.warn("Historial:", error);
             setText("war-history", "No hay historial de guerras disponible.");
         }
     }
- 
+
     // Oculta los escudos hasta que haya una imagen
     ["clan-badge", "war-our-badge", "war-enemy-badge"]
         .forEach(id => setWarImage(id, null));
- 
+
     showClanTag();
-    loadClanData();
-    loadWarData();
+    // La guerra se carga primero porque influye en la puntuación
+    loadWarData().then(loadClanData);
     loadWarHistory();
     </script>
- 
+
 </body>
 </html>
