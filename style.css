@@ -1,10 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Metamorphous&family=Roboto+Condensed:wght@400;600;700;800&display=swap');
 
-:root{--gold:#f5c542;--gold-light:#ffe18a;--wood:#4a2f17;--green:#38c879;--bg:#0b1512;--card:#17281f;--text:#f2f6f2;--muted:#a9bcb0;--border:#8a6a25;--title:'Metamorphous',serif}
+:root{--gold:#f5c542;--gold-light:#ffe18a;--wood:#4a2f17;--green:#38c879;--bg:#1d1209;--card:#2a1c0f;--text:#f2f6f2;--muted:#d5c4a6;--border:#8a6a25;--title:'Metamorphous',serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;font-family:'Roboto Condensed',sans-serif;color:var(--text);
- background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%20fill%3D%27none%27%20stroke%3D%27%23f5c542%27%20stroke-width%3D%273%27%20opacity%3D%27.09%27%3E%3Cpath%20d%3D%27M30%2025h40v25q-2%2022-20%2032-18-10-20-32z%27/%3E%3Cpath%20d%3D%27M145%2035l55%2055M200%2035l-55%2055M142%2075l18%2018M203%2075l-18%2018%27/%3E%3Cpath%20d%3D%27M70%20205v-55h12v10h12v-10h12v10h12v-10h12v55zM92%20205v-20q9-12%2018%200v20%27/%3E%3Cpath%20d%3D%27M185%20150l8%2017%2019%202-14%2013%204%2019-17-10-17%2010%204-19-14-13%2019-2z%27/%3E%3C/svg%3E"),radial-gradient(ellipse at top,#2c6b45,transparent 60%),var(--bg);background-attachment:scroll}
+ background-color:#4a2c14;
+ background-image:repeating-linear-gradient(90deg,transparent 0 116px,#1d0f05 116px 120px,#ffffff14 120px 122px),repeating-linear-gradient(88deg,#0000 0 9px,#0000001f 9px 11px,#0000 11px 23px),linear-gradient(#5c381a,#3b220f)}
 h1,h2,h3,.brand,.footer-brand{font-family:var(--title);font-weight:400}
 h1,h2,.brand{color:var(--gold);text-shadow:0 3px 0 #3b2506}
 h3{margin:4px 0 14px}
@@ -12,14 +13,14 @@ img{max-width:100%}
 a{color:var(--gold-light)}
 :focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
 
-.navbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px max(16px,calc((100% - 1180px)/2));background:#08100df2;border-bottom:3px solid var(--border)}
+.navbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px max(16px,calc((100% - 1180px)/2));background:#160d06f2;border-bottom:3px solid var(--border)}
 .brand{font-size:1.3rem;text-decoration:none}
 .nav-links{display:flex;gap:20px}
 .nav-links a{text-decoration:none;font-weight:700}
 .nav-links a:hover{color:var(--gold)}
 
-.hero{position:relative;text-align:center;padding:36px 16px;background:linear-gradient(#10291dcc,#0b1512f0);border-bottom:1px solid var(--border)}
-.hero::before,.hero::after{content:'';position:absolute;top:50%;width:min(27vw,320px);aspect-ratio:240/170;transform:translateY(-50%);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20170%27%3E%3Cpath%20fill%3D%27%23050505%27%20stroke%3D%27%23f5c542%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20d%3D%27M120%2062L90%2025%208%208l26%2042-18%204%2034%2024-12%2012%2052%202%2016%2024-8%2026%2022-14%2024%2028%2034%206-18-12%2026-4-36-8-12-18%2016-22%2052-2-12-12%2034-24-18-4%2022-42-80%2017-22%2029%208-24%2016-10-22-2-8-14-6%2016-14%206%2016%208z%27/%3E%3Ccircle%20cx%3D%27129%27%20cy%3D%2740%27%20r%3D%273%27%20fill%3D%27%23ff4d2e%27/%3E%3C/svg%3E") center/contain no-repeat}
+.hero{position:relative;text-align:center;padding:36px 16px;background:linear-gradient(#2b180ae6,#1d1209f5);border-bottom:1px solid var(--border)}
+.hero::before,.hero::after{content:'';position:absolute;top:50%;width:min(27vw,320px);aspect-ratio:240/170;transform:translateY(-50%);background:url('dragon.png') center/contain no-repeat}
 .hero::before{left:2%}
 .hero::after{right:2%;transform:translateY(-50%) scaleX(-1)}
 .hero-content{position:relative;z-index:1}
@@ -35,7 +36,7 @@ main{width:min(100% - 24px,1180px);margin:auto}
 .section-heading h2{margin:2px 0;font-size:clamp(1.6rem,4vw,2.3rem)}
 .section-heading p:last-child{margin:4px 0;color:var(--muted)}
 
-.panel,.news-card,.stat-card,.war-stat-card,.player-summary>div{background:linear-gradient(160deg,#213a2d,var(--card));border:2px solid var(--border);border-radius:14px;box-shadow:inset 0 0 0 2px #0006,0 8px 20px #0006}
+.panel,.news-card,.stat-card,.war-stat-card,.player-summary>div{background:linear-gradient(160deg,#4a3520,var(--card));border:2px solid var(--border);border-radius:14px;box-shadow:inset 0 0 0 2px #0006,0 8px 20px #0006}
 .panel{padding:20px;margin-bottom:18px;min-width:0}
 .ranking-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--border);margin-bottom:14px}
 
@@ -83,9 +84,9 @@ main{width:min(100% - 24px,1180px);margin:auto}
 #war-history,#war-roster{max-height:380px;overflow:auto}
 table{width:100%;border-collapse:collapse;text-align:center}
 #members-container table{min-width:640px}
-th{color:var(--gold);background:#0f1f17;padding:11px 8px}
+th{color:var(--gold);background:#1d1209;padding:11px 8px}
 td{padding:10px 8px;border-bottom:1px solid #ffffff14}
-tbody tr:hover{background:#38c87918}
+tbody tr:hover{background:#f5c54218}
 .score-cell{color:var(--gold-light);font-weight:800}
 .player-link{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
 #player-dialog{width:min(420px,92vw);color:var(--text);background:var(--card);border:3px solid var(--gold);border-radius:16px;padding:22px}
@@ -93,7 +94,7 @@ tbody tr:hover{background:#38c87918}
 #player-dialog dl{display:grid;grid-template-columns:1fr auto;gap:8px 14px}
 #player-dialog dd{margin:0;text-align:right;font-weight:800}
 
-footer{margin-top:40px;padding:28px 15px;text-align:center;color:var(--muted);background:#08100d;border-top:3px solid var(--border)}
+footer{margin-top:40px;padding:28px 15px;text-align:center;color:var(--muted);background:#160d06;border-top:3px solid var(--border)}
 .footer-brand{font-size:1.4rem;color:var(--gold)}
 
 @media(max-width:800px){
@@ -108,3 +109,16 @@ footer{margin-top:40px;padding:28px 15px;text-align:center;color:var(--muted);ba
  .news-image{flex-basis:70px;font-size:2rem}
  .nav-links{gap:14px}
 }
+
+summary{cursor:pointer;font-weight:800;color:var(--gold);padding:10px 0}
+summary::marker{color:var(--gold);font-size:1.2em}
+.league-badge{width:28px;height:28px;vertical-align:middle;margin-right:6px}
+.ranking-player{align-items:center}
+.ranking-player .league-badge{width:56px;height:56px;margin:0}
+.capital-img{width:72px;height:72px;object-fit:contain}
+.history-card{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;border-left:8px solid #c9a227;border-radius:8px;background:#0004}
+.history-card.win{border-color:var(--green);background:#38c87922}
+.history-card.lose{border-color:#e0533d;background:#e0533d22}
+.history-info{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.history-info small{color:var(--muted)}
+.history-score{font-size:1.25rem;white-space:nowrap}
