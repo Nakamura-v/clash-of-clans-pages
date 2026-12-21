@@ -1,0 +1,88 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700;900&display=swap');
+
+:root {
+    --gold: #ffca28;
+    --wood: #704321;
+    --dark-wood: #3d2515;
+    --grass: #70a83b;
+    --cream: #fff1c5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Roboto Condensed', sans-serif;
+    color: var(--cream);
+    background:
+        radial-gradient(circle at 50% 20%, #a1d65b, #4d8b32 75%);
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+    background: linear-gradient(#80552d, #4b2c19);
+    border-bottom: 7px solid #b87935;
+    box-shadow: 0 5px 12px #0006;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--gold);
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 900;
+    text-shadow: 3px 4px #542d0b;
+}
+
+header p {
+    margin: 8px 0 0;
+    font-size: 1.1rem;
+}
+
+main {
+    width: min(100% - 30px, 950px);
+    margin: 35px auto;
+}
+
+.panel {
+    background: linear-gradient(#9a6635, #67401f);
+    border: 5px solid #d6a04b;
+    border-radius: 15px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 7px 0 #432813, 0 10px 18px #0005;
+}
+
+.panel h2 {
+    margin-top: 0;
+    color: var(--gold);
+    text-align: center;
+    text-shadow: 2px 2px #432813;
+}
+
+.clan-tag {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+}
+
+.stat {
+    display: inline-block;
+    background: #4a702c;
+    border: 2px solid #b7d86a;
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: white;
+    text-shadow: 1px 2px #25451b;
+}
