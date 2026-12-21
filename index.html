@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -196,31 +195,135 @@
 
 
         <!-- ==========================================
-             GUERRAS
+             CENTRO DE GUERRAS
         =========================================== -->
 
         <section id="wars" class="section">
 
             <div class="section-heading">
                 <p class="eyebrow">COMPETENCIA</p>
-                <h2>Guerras del clan</h2>
-                <p>El historial competitivo de GOLDEN BOYS.</p>
+                <h2>Centro de guerras</h2>
+                <p>La actividad competitiva de GOLDEN BOYS.</p>
             </div>
 
-            <div class="war-panel panel">
+            <div class="war-dashboard">
 
-                <div class="war-icon">⚔️</div>
+                <!-- ESTADO DE GUERRA -->
 
-                <h3>Centro de guerras</h3>
+                <div class="war-panel panel">
 
-                <p id="war-status">
-                    La conexión con los datos de guerras
-                    se incorporará en la siguiente etapa.
-                </p>
+                    <div class="war-panel-header">
+                        <div>
+                            <span class="war-label">GUERRA ACTUAL</span>
+                            <h3 id="war-status">Consultando guerra...</h3>
+                        </div>
 
-                <div class="war-information">
-                    <span>Estado: </span>
-                    <strong>Información pendiente</strong>
+                        <span id="war-status-badge" class="war-badge">
+                            CARGANDO
+                        </span>
+                    </div>
+
+                    <div id="war-meta" class="war-meta">
+                        Esperando información del servidor...
+                    </div>
+
+                    <!-- MARCADOR -->
+
+                    <div class="war-scoreboard">
+
+                        <div class="war-team">
+                            <img id="war-our-badge" src="" alt="Escudo GOLDEN BOYS">
+                            <h3 id="war-our-name">GOLDEN BOYS</h3>
+                            <strong id="war-our-stars">0</strong>
+                            <span>Estrellas</span>
+                            <small id="war-our-destruction">0% destrucción</small>
+                        </div>
+
+                        <div class="war-versus">VS</div>
+
+                        <div class="war-team">
+                            <img id="war-enemy-badge" src="" alt="Escudo rival">
+                            <h3 id="war-enemy-name">Oponente</h3>
+                            <strong id="war-enemy-stars">0</strong>
+                            <span>Estrellas</span>
+                            <small id="war-enemy-destruction">0% destrucción</small>
+                        </div>
+
+                    </div>
+
+                    <div class="war-progress">
+                        <div id="war-progress-our" class="war-progress-our"></div>
+                        <div id="war-progress-enemy" class="war-progress-enemy"></div>
+                    </div>
+
+                    <div id="war-countdown" class="war-countdown"></div>
+
+                </div>
+
+                <!-- ESTADISTICAS -->
+
+                <div class="war-stat-grid">
+
+                    <article class="war-stat-card">
+                        <span>👥</span>
+                        <strong id="war-team-size">--</strong>
+                        <small>Participantes</small>
+                    </article>
+
+                    <article class="war-stat-card">
+                        <span>⚔️</span>
+                        <strong id="war-attacks-used">--</strong>
+                        <small>Ataques realizados</small>
+                    </article>
+
+                    <article class="war-stat-card">
+                        <span>⭐</span>
+                        <strong id="war-stars">--</strong>
+                        <small>Estrellas obtenidas</small>
+                    </article>
+
+                    <article class="war-stat-card">
+                        <span>💥</span>
+                        <strong id="war-destruction">--</strong>
+                        <small>Destrucción</small>
+                    </article>
+
+                </div>
+
+                <!-- PARTICIPANTES -->
+
+                <div class="panel war-roster-panel">
+
+                    <div class="ranking-heading">
+                        <div>
+                            <span class="war-label">CAMPO DE BATALLA</span>
+                            <h3>Participantes de la guerra</h3>
+                        </div>
+
+                        <span id="war-roster-count">0 jugadores</span>
+                    </div>
+
+                    <div id="war-roster">
+                        <p>Cargando participantes...</p>
+                    </div>
+
+                </div>
+
+                <!-- HISTORIAL -->
+
+                <div class="panel war-history-panel">
+
+                    <div class="ranking-heading">
+                        <div>
+                            <span class="war-label">REGISTRO COMPETITIVO</span>
+                            <h3>Historial de guerras</h3>
+                        </div>
+                    </div>
+
+                    <div id="war-history">
+                        <p>Cargando historial...</p>
+                    </div>
+
                 </div>
 
             </div>
