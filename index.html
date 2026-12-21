@@ -417,349 +417,554 @@
     =========================================== -->
 
     <script>
+    const CLAN_TAG = "#2CJ9C0JPQ";
 
-        const CLAN_TAG = "#2CJ9COJPQ";
+    // ==========================================
+    // FUNCIONES GENERALES
+    // ==========================================
 
-        // Formatear números.
-        function formatNumber(value) {
-            return Number(value || 0).toLocaleString("es-CL");
-        }
+    function formatNumber(value) {
+        return Number(value || 0).toLocaleString("es-CL");
+    }
 
+    function getRole(role) {
+        const roles = {
+            leader: { name: "Líder", icon: "👑", css: "leader" },
+            coLeader: { name: "Colíder", icon: "🛡️", css: "coleader" },
+            admin: { name: "Veterano", icon: "⚔️", css: "veteran" },
+            member: { name: "Miembro", icon: "⚔️", css: "member" }
+        };
 
-        // Obtener insignia según el rol.
-        function getRole(role) {
+        return roles[role] || roles.member;
+    }
 
-            const roles = {
-                leader: {
-                    name: "Líder",
-                    icon: "👑",
-                    css: "leader"
-                },
+    function calculateScore(player, maxTrophies, maxDonations) {
+        const trophies = Number(player.trophies || 0);
+        const donations = Number(player.donations || 0);
 
-                coLeader: {
-                    name: "Colíder",
-                    icon: "🛡️",
-                    css: "coleader"
-                },
+        const trophyScore = maxTrophies > 0
+            ? (trophies / maxTrophies) * 60 : 0;
 
-                admin: {
-                    name: "Veterano",
-                    icon: "⚔️",
-                    css: "veteran"
-                },
+        const donationScore = maxDonations > 0
+            ? (donations / maxDonations) * 40 : 0;
 
-                member: {
-                    name: "Miembro",
-                    icon: "⚔️",
-                    css: "member"
-                }
-            };
+        return Math.round(trophyScore + donationScore);
+    }
 
-            return roles[role] || roles.member;
-        }
+    // ==========================================
+    // CARGAR INFORMACION DEL CLAN
+    // ==========================================
 
+    async function loadClanData() {
+        try {
+            const response = await fetch("./clan.json?v=" + Date.now());
 
-        // Calcular puntuación provisional.
-        function calculateScore(player, maxTrophies, maxDonations) {
-
-            const trophies = Number(player.trophies || 0);
-            const donations = Number(player.donations || 0);
-
-            const trophyScore = maxTrophies > 0
-                ? (trophies / maxTrophies) * 60
-                : 0;
-
-            const donationScore = maxDonations > 0
-                ? (donations / maxDonations) * 40
-                : 0;
-
-            return Math.round(
-                trophyScore + donationScore
-            );
-        }
-
-
-        // Cargar información del clan.
-        async function loadClanData() {
-
-            try {
-
-                const response = await fetch(
-                    "./clan.json?v=" + Date.now()
-                );
-
-                if (!response.ok) {
-                    throw new Error("No se pudo cargar clan.json");
-                }
-
-                const clan = await response.json();
-
-                if (!clan || !Array.isArray(clan.memberList)) {
-                    throw new Error("Datos de jugadores no disponibles.");
-                }
-
-
-                // ==================================
-                // INFORMACION DEL CLAN
-                // ==================================
-
-                document.getElementById("clan-tag").textContent =
-                    clan.tag || CLAN_TAG;
-
-                document.getElementById("clan-level").textContent =
-                    clan.clanLevel ?? "--";
-
-                document.getElementById("clan-trophies").textContent =
-                    formatNumber(clan.clanPoints);
-
-                document.getElementById("clan-members").textContent =
-                    (clan.members ?? clan.memberList.length) + "/50";
-
-                document.getElementById("clan-capital").textContent =
-                    clan.clanCapital?.capitalHallLevel ?? "--";
-
-                document.getElementById("clan-description").textContent =
-                    clan.description || "¡Bienvenidos a GOLDEN BOYS!";
-
-                document.getElementById("clan-location").textContent =
-                    clan.location?.name
-                    ? "📍 " + clan.location.name
-                    : "";
-
-
-                // Escudo oficial.
-                const badge = document.getElementById("clan-badge");
-
-                const badgeUrl =
-                    clan.badgeUrls?.medium ||
-                    clan.badgeUrls?.large ||
-                    clan.badgeUrls?.small;
-
-                if (badgeUrl) {
-                    badge.src = badgeUrl;
-                    badge.style.display = "block";
-                }
-
-
-                // ==================================
-                // ORDENAR JUGADORES
-                // ==================================
-
-                const members = [...clan.memberList];
-
-                members.sort((a, b) => {
-                    return (a.clanRank || 999) -
-                           (b.clanRank || 999);
-                });
-
-
-                const maxTrophies = Math.max(
-                    1,
-                    ...members.map(p => Number(p.trophies || 0))
-                );
-
-                const maxDonations = Math.max(
-                    1,
-                    ...members.map(p => Number(p.donations || 0))
-                );
-
-
-                // Crear puntuaciones.
-                const scoredMembers = members.map(player => ({
-                    ...player,
-                    performanceScore: calculateScore(
-                        player,
-                        maxTrophies,
-                        maxDonations
-                    )
-                }));
-
-
-                // ==================================
-                // RESUMEN DE JUGADORES
-                // ==================================
-
-                const averageScore = scoredMembers.length
-                    ? Math.round(
-                        scoredMembers.reduce(
-                            (sum, p) => sum + p.performanceScore, 0
-                        ) / scoredMembers.length
-                    )
-                    : 0;
-
-                const bestPlayer = [...scoredMembers].sort(
-                    (a, b) => b.performanceScore - a.performanceScore
-                )[0];
-
-                document.getElementById("player-count").textContent =
-                    scoredMembers.length;
-
-                document.getElementById("average-score").textContent =
-                    averageScore + "/100";
-
-                document.getElementById("top-player").textContent =
-                    bestPlayer?.name || "--";
-
-                document.getElementById("member-total").textContent =
-                    scoredMembers.length + " jugadores";
-
-
-                // ==================================
-                // CLASIFICACION
-                // ==================================
-
-                const ranking = [...scoredMembers].sort(
-                    (a, b) => b.performanceScore - a.performanceScore
-                );
-
-                const rankingContainer =
-                    document.getElementById("ranking-container");
-
-                rankingContainer.replaceChildren();
-
-                ranking.forEach((player, index) => {
-
-                    const role = getRole(player.role);
-
-                    const item = document.createElement("div");
-                    item.className = "ranking-item";
-
-                    const position = document.createElement("span");
-                    position.className = "ranking-position";
-                    position.textContent = "#" + (index + 1);
-
-                    const name = document.createElement("div");
-                    name.className = "ranking-player";
-
-                    const playerName = document.createElement("strong");
-                    playerName.textContent = player.name || "Desconocido";
-
-                    const playerRole = document.createElement("small");
-                    playerRole.textContent = role.icon + " " + role.name;
-
-                    name.append(playerName, playerRole);
-
-                    const score = document.createElement("strong");
-                    score.className = "ranking-score";
-                    score.textContent =
-                        player.performanceScore + "/100";
-
-                    item.append(position, name, score);
-
-                    rankingContainer.appendChild(item);
-
-                });
-
-
-                // ==================================
-                // TABLA DE JUGADORES
-                // ==================================
-
-                const container =
-                    document.getElementById("members-container");
-
-                container.replaceChildren();
-
-                const table = document.createElement("table");
-                const thead = document.createElement("thead");
-                const headerRow = document.createElement("tr");
-
-                [
-                    "Pos.",
-                    "Jugador",
-                    "Rol",
-                    "Ayuntamiento",
-                    "Trofeos",
-                    "Donaciones",
-                    "Puntuación"
-                ].forEach(label => {
-
-                    const th = document.createElement("th");
-                    th.textContent = label;
-                    headerRow.appendChild(th);
-
-                });
-
-                thead.appendChild(headerRow);
-                table.appendChild(thead);
-
-                const tbody = document.createElement("tbody");
-
-                scoredMembers.forEach((player, index) => {
-
-                    const row = document.createElement("tr");
-
-                    const role = getRole(player.role);
-
-                    const values = [
-                        player.clanRank || index + 1,
-                        player.name || "Desconocido",
-                        role.icon + " " + role.name,
-                        "TH " + (player.townHallLevel ?? "--"),
-                        formatNumber(player.trophies),
-                        formatNumber(player.donations),
-                        player.performanceScore + "/100"
-                    ];
-
-                    values.forEach((value, columnIndex) => {
-
-                        const cell = document.createElement("td");
-
-                        cell.textContent = value;
-
-                        if (columnIndex === 1) {
-                            cell.className = "player-name-cell";
-                        }
-
-                        if (columnIndex === 2) {
-                            cell.className = "role-" + role.css;
-                        }
-
-                        if (columnIndex === 6) {
-                            cell.className = "score-cell";
-                        }
-
-                        row.appendChild(cell);
-
-                    });
-
-                    tbody.appendChild(row);
-
-                });
-
-                table.appendChild(tbody);
-                container.appendChild(table);
-
-
-                // ==================================
-                // ACTUALIZACION
-                // ==================================
-
-                document.getElementById("last-update").textContent =
-                    "✓ Datos actualizados desde Clash of Clans";
-
-                console.log("GOLDEN BOYS cargado:", clan);
-
-            } catch (error) {
-
-                console.error("Error:", error);
-
-                document.getElementById("last-update").textContent =
-                    "No se pudieron cargar los datos del clan.";
-
-                document.getElementById("members-container").textContent =
-                    "Error al cargar los jugadores.";
-
-                document.getElementById("ranking-container").textContent =
-                    "Clasificación no disponible.";
-
+            if (!response.ok) {
+                throw new Error("No se pudo cargar clan.json");
             }
 
+            const clan = await response.json();
+
+            if (!clan || !Array.isArray(clan.memberList)) {
+                throw new Error("Datos de jugadores no disponibles.");
+            }
+
+            document.getElementById("clan-tag").textContent =
+                clan.tag || CLAN_TAG;
+
+            document.getElementById("clan-level").textContent =
+                clan.clanLevel ?? "--";
+
+            document.getElementById("clan-trophies").textContent =
+                formatNumber(clan.clanPoints);
+
+            document.getElementById("clan-members").textContent =
+                (clan.members ?? clan.memberList.length) + "/50";
+
+            document.getElementById("clan-capital").textContent =
+                clan.clanCapital?.capitalHallLevel ?? "--";
+
+            document.getElementById("clan-description").textContent =
+                clan.description || "¡Bienvenidos a GOLDEN BOYS!";
+
+            document.getElementById("clan-location").textContent =
+                clan.location?.name ? "📍 " + clan.location.name : "";
+
+            const badge = document.getElementById("clan-badge");
+
+            const badgeUrl =
+                clan.badgeUrls?.medium ||
+                clan.badgeUrls?.large ||
+                clan.badgeUrls?.small;
+
+            if (badgeUrl) {
+                badge.src = badgeUrl;
+                badge.style.display = "block";
+            }
+
+            const members = [...clan.memberList];
+
+            members.sort((a, b) =>
+                (a.clanRank || 999) - (b.clanRank || 999)
+            );
+
+            const maxTrophies = Math.max(
+                1, ...members.map(p => Number(p.trophies || 0))
+            );
+
+            const maxDonations = Math.max(
+                1, ...members.map(p => Number(p.donations || 0))
+            );
+
+            const scoredMembers = members.map(player => ({
+                ...player,
+                performanceScore: calculateScore(
+                    player, maxTrophies, maxDonations
+                )
+            }));
+
+            const averageScore = scoredMembers.length
+                ? Math.round(
+                    scoredMembers.reduce(
+                        (sum, p) => sum + p.performanceScore, 0
+                    ) / scoredMembers.length
+                )
+                : 0;
+
+            const bestPlayer = [...scoredMembers].sort(
+                (a, b) => b.performanceScore - a.performanceScore
+            )[0];
+
+            document.getElementById("player-count").textContent =
+                scoredMembers.length;
+
+            document.getElementById("average-score").textContent =
+                averageScore + "/100";
+
+            document.getElementById("top-player").textContent =
+                bestPlayer?.name || "--";
+
+            document.getElementById("member-total").textContent =
+                scoredMembers.length + " jugadores";
+
+            // CLASIFICACION
+
+            const ranking = [...scoredMembers].sort(
+                (a, b) => b.performanceScore - a.performanceScore
+            );
+
+            const rankingContainer =
+                document.getElementById("ranking-container");
+
+            rankingContainer.replaceChildren();
+
+            ranking.forEach((player, index) => {
+                const role = getRole(player.role);
+
+                const item = document.createElement("div");
+                item.className = "ranking-item";
+
+                const position = document.createElement("span");
+                position.className = "ranking-position";
+                position.textContent = "#" + (index + 1);
+
+                const name = document.createElement("div");
+                name.className = "ranking-player";
+
+                const playerName = document.createElement("strong");
+                playerName.textContent = player.name || "Desconocido";
+
+                const playerRole = document.createElement("small");
+                playerRole.textContent = role.icon + " " + role.name;
+
+                name.append(playerName, playerRole);
+
+                const score = document.createElement("strong");
+                score.className = "ranking-score";
+                score.textContent = player.performanceScore + "/100";
+
+                item.append(position, name, score);
+                rankingContainer.appendChild(item);
+            });
+
+            // TABLA DE JUGADORES
+
+            const container =
+                document.getElementById("members-container");
+
+            container.replaceChildren();
+
+            const table = document.createElement("table");
+            const thead = document.createElement("thead");
+            const headerRow = document.createElement("tr");
+
+            [
+                "Pos.",
+                "Jugador",
+                "Rol",
+                "Ayuntamiento",
+                "Trofeos",
+                "Donaciones",
+                "Puntuación"
+            ].forEach(label => {
+                const th = document.createElement("th");
+                th.textContent = label;
+                headerRow.appendChild(th);
+            });
+
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+
+            const tbody = document.createElement("tbody");
+
+            scoredMembers.forEach((player, index) => {
+                const row = document.createElement("tr");
+                const role = getRole(player.role);
+
+                const values = [
+                    player.clanRank || index + 1,
+                    player.name || "Desconocido",
+                    role.icon + " " + role.name,
+                    "TH " + (player.townHallLevel ?? "--"),
+                    formatNumber(player.trophies),
+                    formatNumber(player.donations),
+                    player.performanceScore + "/100"
+                ];
+
+                values.forEach((value, columnIndex) => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+
+                    if (columnIndex === 1) {
+                        cell.className = "player-name-cell";
+                    }
+
+                    if (columnIndex === 2) {
+                        cell.className = "role-" + role.css;
+                    }
+
+                    if (columnIndex === 6) {
+                        cell.className = "score-cell";
+                    }
+
+                    row.appendChild(cell);
+                });
+
+                tbody.appendChild(row);
+            });
+
+            table.appendChild(tbody);
+            container.appendChild(table);
+
+            document.getElementById("last-update").textContent =
+                "✓ Datos actualizados desde Clash of Clans";
+
+            console.log("GOLDEN BOYS cargado:", clan);
+
+        } catch (error) {
+            console.error("Error al cargar clan:", error);
+
+            document.getElementById("last-update").textContent =
+                "No se pudieron cargar los datos del clan.";
+
+            document.getElementById("members-container").textContent =
+                "Error al cargar los jugadores.";
+
+            document.getElementById("ranking-container").textContent =
+                "Clasificación no disponible.";
+        }
+    }
+
+    // ==========================================
+    // CENTRO DE GUERRAS
+    // ==========================================
+
+    function formatWarDate(dateString) {
+        if (!dateString) return "--";
+
+        const date = new Date(dateString);
+
+        if (isNaN(date.getTime())) return "--";
+
+        return date.toLocaleString("es-CL", {
+            dateStyle: "medium",
+            timeStyle: "short"
+        });
+    }
+
+    function setWarImage(elementId, imageUrl) {
+        const image = document.getElementById(elementId);
+
+        if (imageUrl) {
+            image.src = imageUrl;
+            image.style.display = "block";
+        } else {
+            image.style.display = "none";
+        }
+    }
+
+    function renderWarRoster(members) {
+        const container = document.getElementById("war-roster");
+        container.replaceChildren();
+
+        if (!Array.isArray(members) || members.length === 0) {
+            container.textContent = "No hay participantes disponibles.";
+            return;
         }
 
+        const sortedMembers = [...members].sort(
+            (a, b) => Number(a.mapPosition || 999) -
+                      Number(b.mapPosition || 999)
+        );
 
-        // Iniciar página.
-        loadClanData();
+        const table = document.createElement("table");
+        const thead = document.createElement("thead");
+        const header = document.createElement("tr");
+
+        [
+            "Posición",
+            "Jugador",
+            "Ayuntamiento",
+            "Ataques recibidos"
+        ].forEach(label => {
+            const th = document.createElement("th");
+            th.textContent = label;
+            header.appendChild(th);
+        });
+
+        thead.appendChild(header);
+        table.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+
+        sortedMembers.forEach(player => {
+            const row = document.createElement("tr");
+
+            const name = player.nombre || player.name || "Desconocido";
+
+            const receivedAttacks =
+                player["ataques del oponente"] ?? 0;
+
+            const values = [
+                "#" + (player.mapPosition ?? "--"),
+                name,
+                "TH " + (player.townhallLevel ?? "--"),
+                receivedAttacks
+            ];
+
+            values.forEach(value => {
+                const td = document.createElement("td");
+                td.textContent = value;
+                row.appendChild(td);
+            });
+
+            tbody.appendChild(row);
+        });
+
+        table.appendChild(tbody);
+        container.appendChild(table);
+
+        document.getElementById("war-roster-count").textContent =
+            members.length + " jugadores";
+    }
+
+    async function loadWarData() {
+        try {
+            const response = await fetch(
+                "./war.json?v=" + Date.now()
+            );
+
+            if (!response.ok) {
+                throw new Error("No se pudo cargar war.json");
+            }
+
+            const war = await response.json();
+
+            if (!war || !war.clan || !war.oponente) {
+                throw new Error("La estructura de war.json no es válida.");
+            }
+
+            const ourClan = war.clan;
+            const enemy = war.oponente;
+
+            // ESTADO
+
+            const status = war.estado || "Desconocido";
+
+            document.getElementById("war-status").textContent =
+                status.charAt(0).toUpperCase() + status.slice(1);
+
+            document.getElementById("war-status-badge").textContent =
+                status.toUpperCase();
+
+            // NOMBRES
+
+            document.getElementById("war-our-name").textContent =
+                ourClan.nombre || "GOLDEN BOYS";
+
+            document.getElementById("war-enemy-name").textContent =
+                enemy.nombre || "Oponente";
+
+            // ESCUDOS
+
+            setWarImage(
+                "war-our-badge",
+                ourClan.badgeUrls?.medium ||
+                ourClan.badgeUrls?.grande ||
+                ourClan.badgeUrls?.pequeño
+            );
+
+            setWarImage(
+                "war-enemy-badge",
+                enemy.badgeUrls?.medium ||
+                enemy.badgeUrls?.grande ||
+                enemy.badgeUrls?.pequeño
+            );
+
+            // MARCADOR
+
+            const ourStars = Number(ourClan.estrellas || 0);
+            const enemyStars = Number(enemy.estrellas || 0);
+
+            const ourDestruction =
+                Number(ourClan.destructionPercentage || 0);
+
+            const enemyDestruction =
+                Number(enemy.destructionPercentage || 0);
+
+            document.getElementById("war-our-stars").textContent =
+                ourStars;
+
+            document.getElementById("war-enemy-stars").textContent =
+                enemyStars;
+
+            document.getElementById("war-our-destruction").textContent =
+                ourDestruction.toFixed(1) + "% destrucción";
+
+            document.getElementById("war-enemy-destruction").textContent =
+                enemyDestruction.toFixed(1) + "% destrucción";
+
+            document.getElementById("war-progress-our").style.width =
+                Math.min(100, ourDestruction) + "%";
+
+            document.getElementById("war-progress-enemy").style.width =
+                Math.min(100, enemyDestruction) + "%";
+
+            // FECHAS
+
+            const meta = document.getElementById("war-meta");
+
+            meta.textContent =
+                "Inicio: " + formatWarDate(war.startTime) +
+                " | Finalización: " + formatWarDate(war.endTime);
+
+            // ESTADISTICAS
+
+            const teamSize = Number(war.teamSize || 0);
+            const attacksPerMember = Number(war.ataquesPorMiembro || 2);
+            const attacksUsed = Number(ourClan.ataques || 0);
+            const maximumAttacks = teamSize * attacksPerMember;
+            const pendingAttacks = Math.max(
+                0, maximumAttacks - attacksUsed
+            );
+
+            document.getElementById("war-team-size").textContent =
+                teamSize;
+
+            document.getElementById("war-attacks-used").textContent =
+                attacksUsed + "/" + maximumAttacks;
+
+            document.getElementById("war-stars").textContent =
+                ourStars;
+
+            document.getElementById("war-destruction").textContent =
+                ourDestruction.toFixed(1) + "%";
+
+            // INFORMACION DE ATAQUES PENDIENTES
+
+            const countdown = document.getElementById("war-countdown");
+
+            if (status.toLowerCase().includes("prepar")) {
+                countdown.textContent =
+                    "⚔️ Guerra en preparación. " +
+                    "Los ataques estarán disponibles al comenzar.";
+
+            } else if (status.toLowerCase().includes("progreso")) {
+                countdown.textContent =
+                    "Ataques utilizados: " + attacksUsed +
+                    " | Ataques pendientes: " + pendingAttacks;
+
+            } else {
+                countdown.textContent =
+                    "Ataques registrados: " + attacksUsed +
+                    " de " + maximumAttacks;
+            }
+
+            // PARTICIPANTES
+
+            renderWarRoster(ourClan.miembros || []);
+
+            console.log("Guerra cargada:", war);
+
+        } catch (error) {
+            console.error("Error al cargar guerra:", error);
+
+            document.getElementById("war-status").textContent =
+                "No se pudo cargar la guerra";
+
+            document.getElementById("war-status-badge").textContent =
+                "ERROR";
+
+            document.getElementById("war-meta").textContent =
+                "Comprueba que war.json esté publicado correctamente.";
+
+            document.getElementById("war-roster").textContent =
+                "No se pudieron cargar los participantes.";
+        }
+    }
+
+    // ==========================================
+    // HISTORIAL DE GUERRAS
+    // ==========================================
+
+    async function loadWarHistory() {
+        const container = document.getElementById("war-history");
+
+        try {
+            const response = await fetch(
+                "./warlog.json?v=" + Date.now()
+            );
+
+            if (!response.ok) {
+                throw new Error("Historial no disponible");
+            }
+
+            const history = await response.json();
+
+            // Todavía no se representa el historial porque
+            // debemos adaptar la interfaz a su estructura real.
+
+            container.textContent =
+                "Historial recibido. La visualización se incorporará " +
+                "cuando adaptemos el formato de warlog.json.";
+
+            console.log("Historial recibido:", history);
+
+        } catch (error) {
+            console.warn("Historial:", error);
+
+            container.textContent =
+                "No hay historial de guerras disponible.";
+        }
+    }
+
+    // ==========================================
+    // INICIAR PAGINA
+    // ==========================================
+
+    loadClanData();
+    loadWarData();
+    loadWarHistory();
 
     </script>
 
