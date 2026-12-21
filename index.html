@@ -17,34 +17,228 @@
     </header>
 
     <main>
+
         <section class="panel">
             <h2>🏰 Nuestro clan</h2>
-            <p class="clan-tag">#2CJ9COJPQ</p>
-            <p style="text-align:center">
+            <p class="clan-tag" id="clan-tag">#2CJ9COJPQ</p>
+            <p id="clan-description" style="text-align:center">
                 ¡Bienvenidos a GOLDEN BOYS!
             </p>
+            <p id="clan-location" style="text-align:center"></p>
         </section>
 
         <section class="panel">
             <h2>🏆 Información del clan</h2>
+
             <div style="text-align:center">
-                <div class="stat">Nivel: --</div>
-                <div class="stat">Trofeos: --</div>
-                <div class="stat">Miembros: --</div>
+                <div class="stat">
+                    Nivel: <span id="clan-level">--</span>
+                </div>
+
+                <div class="stat">
+                    Trofeos: <span id="clan-trophies">--</span>
+                </div>
+
+                <div class="stat">
+                    Miembros: <span id="clan-members">--</span>/50
+                </div>
+
+                <div class="stat">
+                    Capital: <span id="clan-capital">--</span>
+                </div>
             </div>
+
+            <p id="last-update" style="text-align:center"></p>
         </section>
 
         <section class="panel">
             <h2>🥇 Clasificación de jugadores</h2>
-            <p style="text-align:center">
-                Próximamente mostraremos la clasificación.
-            </p>
+
+            <div id="members-container">
+                <p style="text-align:center">
+                    Cargando jugadores...
+                </p>
+            </div>
         </section>
+
     </main>
 
     <footer>
         GOLDEN BOYS © 2026 · Clash of Clans
     </footer>
+
+    <script>
+        // ==========================================
+        // CARGAR DATOS DEL CLAN
+        // ==========================================
+
+        async function loadClanData() {
+
+            try {
+
+                const response = await fetch(
+                    "./clan.json?v=" + Date.now()
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        "No se pudo cargar clan.json"
+                    );
+                }
+
+                const clan = await response.json();
+
+                // ==========================================
+                // INFORMACION GENERAL
+                // ==========================================
+
+                document.getElementById("clan-tag").textContent =
+                    clan.tag || "#2CJ9COJPQ";
+
+                document.getElementById("clan-description").textContent =
+                    clan.description || "¡Bienvenidos a GOLDEN BOYS!";
+
+                document.getElementById("clan-location").textContent =
+                    clan.location?.name
+                    ? "📍 " + clan.location.name
+                    : "";
+
+                document.getElementById("clan-level").textContent =
+                    clan.clanLevel ?? "--";
+
+                document.getElementById("clan-trophies").textContent =
+                    Number(clan.clanPoints || 0).toLocaleString("es-CL");
+
+                document.getElementById("clan-members").textContent =
+                    clan.members ?? "--";
+
+                document.getElementById("clan-capital").textContent =
+                    clan.clanCapital?.capitalHallLevel ?? "--";
+
+                // ==========================================
+                // LISTA DE JUGADORES
+                // ==========================================
+
+                const container = document.getElementById(
+                    "members-container"
+                );
+
+                container.replaceChildren();
+
+                const members = Array.isArray(clan.memberList)
+                    ? [...clan.memberList]
+                    : [];
+
+                // Ordenar por clasificación del clan.
+                members.sort((a, b) => {
+                    return (a.clanRank || 999) -
+                           (b.clanRank || 999);
+                });
+
+                if (members.length === 0) {
+
+                    container.textContent =
+                        "No hay jugadores disponibles.";
+
+                    return;
+                }
+
+                const table = document.createElement("table");
+
+                table.style.width = "100%";
+                table.style.borderCollapse = "collapse";
+
+                const header = document.createElement("thead");
+                const headerRow = document.createElement("tr");
+
+                const columns = [
+                    "#",
+                    "Jugador",
+                    "Ayuntamiento",
+                    "Trofeos",
+                    "Donaciones"
+                ];
+
+                columns.forEach(column => {
+
+                    const th = document.createElement("th");
+
+                    th.textContent = column;
+                    th.style.padding = "10px 5px";
+
+                    headerRow.appendChild(th);
+
+                });
+
+                header.appendChild(headerRow);
+                table.appendChild(header);
+
+                const tbody = document.createElement("tbody");
+
+                members.forEach((player, index) => {
+
+                    const row = document.createElement("tr");
+
+                    const values = [
+                        player.clanRank || index + 1,
+                        player.name || "Desconocido",
+                        player.townHallLevel ?? "--",
+                        Number(player.trophies || 0).toLocaleString("es-CL"),
+                        Number(player.donations || 0).toLocaleString("es-CL")
+                    ];
+
+                    values.forEach((value, columnIndex) => {
+
+                        const cell = document.createElement("td");
+
+                        cell.textContent = value;
+                        cell.style.padding = "10px 5px";
+                        cell.style.textAlign = "center";
+
+                        if (columnIndex === 1) {
+                            cell.style.textAlign = "left";
+                        }
+
+                        row.appendChild(cell);
+
+                    });
+
+                    row.style.borderBottom =
+                        "1px solid rgba(255,255,255,0.15)";
+
+                    tbody.appendChild(row);
+
+                });
+
+                table.appendChild(tbody);
+                container.appendChild(table);
+
+                // ==========================================
+                // FECHA DE ACTUALIZACION
+                // ==========================================
+
+                document.getElementById("last-update").textContent =
+                    "Datos cargados correctamente.";
+
+                console.log("Clan cargado correctamente:", clan.name);
+
+            } catch (error) {
+
+                console.error("Error cargando el clan:", error);
+
+                document.getElementById(
+                    "members-container"
+                ).textContent =
+                    "No se pudieron cargar los jugadores. Intenta más tarde.";
+
+            }
+
+        }
+
+        // Ejecutar al cargar la página.
+        loadClanData();
+
+    </script>
 
 </body>
 </html>
