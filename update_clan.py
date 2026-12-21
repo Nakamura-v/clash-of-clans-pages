@@ -9,7 +9,7 @@ API_KEY = os.environ["SUPERCELL_API_KEY"]
 CLAN_TAG = "%232CJ9COJPQ"
 API_URL = (
     "https://cocproxy.royaleapi.dev"
-    f"/v1/clans/{CLAN_TAG}"
+    f"/v1/clans/{CLAN_PAGES}"
 )
 
 request = urllib.request.Request(
