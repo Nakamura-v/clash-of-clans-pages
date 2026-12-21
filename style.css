@@ -20,7 +20,7 @@ a{color:var(--gold-light)}
 .nav-links a:hover{color:var(--gold)}
 
 .hero{position:relative;text-align:center;padding:36px 16px;background:linear-gradient(#2b180ae6,#1d1209f5);border-bottom:1px solid var(--border)}
-.hero::before,.hero::after{content:'';position:absolute;top:50%;width:min(27vw,320px);aspect-ratio:240/170;transform:translateY(-50%);background:url('dragon2.png') center/contain no-repeat}
+.hero::before,.hero::after{content:'';position:absolute;top:50%;width:min(27vw,320px);aspect-ratio:240/170;transform:translateY(-50%);background:url('dragon.png') center/contain no-repeat}
 .hero::before{left:2%}
 .hero::after{right:2%;transform:translateY(-50%) scaleX(-1)}
 .hero-content{position:relative;z-index:1}
