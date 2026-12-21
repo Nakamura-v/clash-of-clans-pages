@@ -9,6 +9,15 @@ Index
     <meta name="theme-color" content="#0b1512">
     <title>GOLDEN BOYS | Clan oficial</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        #player-dialog { background:#13221d; color:#f4f1e6; border:1px solid #d4af37;
+            border-radius:14px; width:min(420px, 90vw); padding:20px; }
+        #player-dialog::backdrop { background:rgba(0,0,0,.7); }
+        #player-dialog dl { display:grid; grid-template-columns:1fr auto; gap:8px 16px; }
+        #player-dialog dd { margin:0; font-weight:bold; text-align:right; }
+        .player-link { background:none; border:0; padding:0; color:inherit; font:inherit;
+            cursor:pointer; text-decoration:underline; }
+    </style>
 </head>
 <body>
  
@@ -106,7 +115,7 @@ Index
  
             <div class="ranking-panel panel">
                 <div class="ranking-heading">
-                    <h3>🏅 Clasificación de desempeño</h3>
+                    <h3>🏅 Top 4 del clan</h3>
                     <span class="ranking-subtitle">Ranking interno</span>
                 </div>
                 <div id="ranking-container">
@@ -215,6 +224,39 @@ Index
                     </div>
                 </div>
  
+                <div class="war-stat-grid">
+                    <article class="war-stat-card">
+                        <span>🏆</span>
+                        <strong id="record-wins">--</strong>
+                        <small>Victorias</small>
+                    </article>
+                    <article class="war-stat-card">
+                        <span>❌</span>
+                        <strong id="record-losses">--</strong>
+                        <small>Derrotas</small>
+                    </article>
+                    <article class="war-stat-card">
+                        <span>🤝</span>
+                        <strong id="record-ties">--</strong>
+                        <small>Empates</small>
+                    </article>
+                    <article class="war-stat-card">
+                        <span>📈</span>
+                        <strong id="record-rate">--</strong>
+                        <small>% de victorias</small>
+                    </article>
+                    <article class="war-stat-card">
+                        <span>🔥</span>
+                        <strong id="record-streak">--</strong>
+                        <small>Racha actual de victorias</small>
+                    </article>
+                    <article class="war-stat-card">
+                        <span>⭐</span>
+                        <strong id="record-best">--</strong>
+                        <small>Mejor racha reciente</small>
+                    </article>
+                </div>
+ 
                 <div class="panel war-history-panel">
                     <div class="ranking-heading">
                         <div>
@@ -259,6 +301,13 @@ Index
         </section>
  
     </main>
+ 
+    <dialog id="player-dialog">
+        <h3 id="dialog-name"></h3>
+        <p id="dialog-tag"></p>
+        <dl id="dialog-stats"></dl>
+        <form method="dialog"><button>Cerrar</button></form>
+    </dialog>
  
     <footer>
         <div class="footer-brand">GOLDEN <span>BOYS</span></div>
@@ -335,6 +384,67 @@ Index
             CLAN_TAG.replace("#", "");
     }
  
+    // ========== FICHAS Y RECORD ==========
+ 
+    let warMembers = [];
+ 
+    function playerButton(player, position) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "player-link";
+        button.textContent = player.name || "Desconocido";
+        button.addEventListener("click", () => openPlayer(player, position));
+        return button;
+    }
+ 
+    function openPlayer(player, position) {
+        const inWar = warMembers.find(m => m.tag && m.tag === player.tag);
+        const attacks = inWar?.attacks || inWar?.ataques || [];
+        const stars = attacks.reduce(
+            (sum, a) => sum + Number(a.stars ?? a.estrellas ?? 0), 0);
+ 
+        const data = [
+            ["Rol", getRole(player.role).name],
+            ["Posición en el ranking", "#" + position],
+            ["Puntuación", player.performanceScore + "/100"],
+            ["Ayuntamiento", player.townHallLevel ?? "--"],
+            ["Nivel de experiencia", player.expLevel ?? "--"],
+            ["Liga", player.leagueTier?.name || player.league?.name || "--"],
+            ["Trofeos", formatNumber(player.trophies)],
+            ["Trofeos base nocturna", formatNumber(player.builderBaseTrophies)],
+            ["Donaciones", formatNumber(player.donations)],
+            ["Donaciones recibidas", formatNumber(player.donationsReceived)],
+            ["Guerra actual", inWar
+                ? attacks.length + " ataques, " + stars + " estrellas"
+                : "No participa o sin datos"]
+        ];
+ 
+        setText("dialog-name", player.name || "Desconocido");
+        setText("dialog-tag", player.tag || "");
+ 
+        byId("dialog-stats").replaceChildren(...data.flatMap(([label, value]) => {
+            const dt = document.createElement("dt");
+            const dd = document.createElement("dd");
+            dt.textContent = label;
+            dd.textContent = value;
+            return [dt, dd];
+        }));
+ 
+        byId("player-dialog").showModal();
+    }
+ 
+    function showRecord(clan) {
+        const { warWins: wins, warLosses: losses, warTies: ties } = clan;
+        setText("record-wins", wins ?? "--");
+        setText("record-losses", losses ?? "--");
+        setText("record-ties", ties ?? "--");
+        setText("record-streak", clan.warWinStreak ?? "--");
+ 
+        const total = wins + losses + ties;
+        setText("record-rate",
+            total > 0 ? (wins / total * 100).toFixed(1) + "%" : "--");
+    }
+ 
     // ========== INFORMACION DEL CLAN ==========
  
     async function loadClanData() {
@@ -351,6 +461,7 @@ Index
                 throw new Error("clan.json es de otro clan: " + clan.tag);
             }
  
+            showRecord(clan);
             setText("clan-level", clan.clanLevel ?? "--");
             setText("clan-trophies", formatNumber(clan.clanPoints));
             setText("clan-members", (clan.members ?? clan.memberList.length) + "/50");
@@ -395,7 +506,7 @@ Index
             const rankingContainer = byId("ranking-container");
             rankingContainer.replaceChildren();
  
-            ranking.forEach((player, index) => {
+            ranking.slice(0, 4).forEach((player, index) => {
                 const role = getRole(player.role);
  
                 const item = document.createElement("div");
@@ -409,10 +520,12 @@ Index
                 name.className = "ranking-player";
  
                 const playerName = document.createElement("strong");
-                playerName.textContent = player.name || "Desconocido";
+                playerName.append(playerButton(player, index + 1));
  
                 const playerRole = document.createElement("small");
-                playerRole.textContent = role.icon + " " + role.name;
+                playerRole.textContent = role.icon + " " + role.name +
+                    " · 🏆 " + formatNumber(player.trophies) +
+                    " · 🎁 " + formatNumber(player.donations);
  
                 name.append(playerName, playerRole);
  
@@ -444,6 +557,8 @@ Index
  
             [...table.tBodies[0].rows].forEach((row, i) => {
                 row.cells[1].className = "player-name-cell";
+                row.cells[1].replaceChildren(
+                    playerButton(scored[i], ranking.indexOf(scored[i]) + 1));
                 row.cells[2].className = "role-" + getRole(scored[i].role).css;
                 row.cells[6].className = "score-cell";
             });
@@ -618,6 +733,7 @@ Index
                     "Ataques registrados: " + used + " de " + maximum);
             }
  
+            warMembers = ourClan.members || ourClan.miembros || [];
             renderWarRoster(ourClan.members || ourClan.miembros || []);
  
         } catch (error) {
@@ -641,6 +757,17 @@ Index
  
             const items = Array.isArray(history)
                 ? history : history.items || history.elementos || [];
+ 
+            // Mejor racha: la liga de guerra no trae resultado y se omite
+            let run = 0;
+            let best = 0;
+            items.forEach(w => {
+                const result = w.result ?? w.resultado;
+                if (!result) return;
+                run = result === "win" ? run + 1 : 0;
+                best = Math.max(best, run);
+            });
+            if (items.length) setText("record-best", best);
  
             if (items.length === 0) {
                 setText("war-history", "Todavía no hay guerras registradas.");
@@ -686,4 +813,3 @@ Index
  
 </body>
 </html>
- 
