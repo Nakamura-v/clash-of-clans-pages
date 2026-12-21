@@ -58,13 +58,41 @@ try:
 
         clan_data = json.loads(response_data)
 
-    # Comprobar que la respuesta corresponde al clan.
-    if clan_data.get("tag", "").upper() != CLAN_TAG.upper():
+    # ==========================================
+    # DIAGNOSTICAR RESPUESTA
+    # ==========================================
+
+    print("--------------------------------")
+    print("RESPUESTA RECIBIDA DE LA API")
+    print("--------------------------------")
+
+    print(json.dumps(
+        clan_data,
+        ensure_ascii=False,
+        indent=2
+    ))
+
+    # ==========================================
+    # COMPROBAR ETIQUETA DEL CLAN
+    # ==========================================
+
+    received_tag = str(
+        clan_data.get("tag", "")
+    ).replace("#", "").upper()
+
+    expected_tag = CLAN_TAG.replace("#", "").upper()
+
+    if received_tag != expected_tag:
         raise ValueError(
-            "La API respondio, pero la etiqueta del clan no coincide."
+            f"Etiqueta incorrecta. "
+            f"Esperada: {expected_tag}. "
+            f"Recibida: {received_tag or 'No encontrada'}"
         )
 
-    # Guardar los datos para publicarlos en GitHub Pages.
+    # ==========================================
+    # GUARDAR DATOS
+    # ==========================================
+
     with open("clan.json", "w", encoding="utf-8") as file:
         json.dump(
             clan_data,
