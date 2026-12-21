@@ -4,74 +4,379 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#4d8b32">
-    <title>GOLDEN BOYS | Clash of Clans</title>
+    <meta name="theme-color" content="#0b1512">
+
+    <title>GOLDEN BOYS | Clan oficial</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>GOLDEN BOYS</h1>
-        <p>⚔️ Clan oficial de Clash of Clans ⚔️</p>
+    <!-- ==========================================
+         NAVEGACION
+    =========================================== -->
+
+    <nav class="navbar">
+        <a href="#" class="brand">GOLDEN <span>BOYS</span></a>
+
+        <div class="nav-links">
+            <a href="#clan">Clan</a>
+            <a href="#players">Jugadores</a>
+            <a href="#wars">Guerras</a>
+            <a href="#news">Noticias</a>
+        </div>
+    </nav>
+
+
+    <!-- ==========================================
+         PORTADA
+    =========================================== -->
+
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <div class="clan-badge">
+                <img id="clan-badge" src="" alt="Escudo GOLDEN BOYS">
+            </div>
+
+            <p class="eyebrow">CLASH OF CLANS · CLAN OFICIAL</p>
+
+            <h1>GOLDEN <span>BOYS</span></h1>
+
+            <p class="hero-description">
+                Fuerza, estrategia y compañerismo.
+                Bienvenidos a nuestro territorio.
+            </p>
+
+            <div class="hero-tag" id="clan-tag">
+                #2CJ9COJPQ
+            </div>
+
+            <a href="#players" class="hero-button">
+                CONOCER AL CLAN ↓
+            </a>
+
+        </div>
+
     </header>
+
 
     <main>
 
-        <section class="panel">
-            <h2>🏰 Nuestro clan</h2>
-            <p class="clan-tag" id="clan-tag">#2CJ9COJPQ</p>
-            <p id="clan-description" style="text-align:center">
-                ¡Bienvenidos a GOLDEN BOYS!
-            </p>
-            <p id="clan-location" style="text-align:center"></p>
-        </section>
+        <!-- ==========================================
+             INFORMACION GENERAL
+        =========================================== -->
 
-        <section class="panel">
-            <h2>🏆 Información del clan</h2>
+        <section id="clan" class="section">
 
-            <div style="text-align:center">
-                <div class="stat">
-                    Nivel: <span id="clan-level">--</span>
-                </div>
-
-                <div class="stat">
-                    Trofeos: <span id="clan-trophies">--</span>
-                </div>
-
-                <div class="stat">
-                    Miembros: <span id="clan-members">--</span>/50
-                </div>
-
-                <div class="stat">
-                    Capital: <span id="clan-capital">--</span>
-                </div>
+            <div class="section-heading">
+                <p class="eyebrow">NUESTRO EQUIPO</p>
+                <h2>Información del clan</h2>
+                <p>El estado actual de GOLDEN BOYS.</p>
             </div>
 
-            <p id="last-update" style="text-align:center"></p>
-        </section>
+            <div class="stats-grid">
 
-        <section class="panel">
-            <h2>🥇 Clasificación de jugadores</h2>
+                <article class="stat-card">
+                    <span class="stat-icon">🏆</span>
+                    <span class="stat-label">Trofeos</span>
+                    <strong id="clan-trophies">--</strong>
+                </article>
 
-            <div id="members-container">
-                <p style="text-align:center">
-                    Cargando jugadores...
+                <article class="stat-card">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-label">Nivel del clan</span>
+                    <strong id="clan-level">--</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">⚔️</span>
+                    <span class="stat-label">Miembros</span>
+                    <strong id="clan-members">--/50</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon">🏰</span>
+                    <span class="stat-label">Capital</span>
+                    <strong id="clan-capital">--</strong>
+                </article>
+
+            </div>
+
+            <div class="clan-description panel">
+
+                <h3>Sobre GOLDEN BOYS</h3>
+
+                <p id="clan-description">
+                    ¡Bienvenidos a GOLDEN BOYS!
                 </p>
+
+                <p id="clan-location"></p>
+
+                <div class="update-info" id="last-update">
+                    Consultando información del clan...
+                </div>
+
             </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             RENDIMIENTO DE JUGADORES
+        =========================================== -->
+
+        <section id="players" class="section">
+
+            <div class="section-heading">
+                <p class="eyebrow">NUESTROS INTEGRANTES</p>
+                <h2>Jugadores del clan</h2>
+                <p>Conoce a los integrantes y su rendimiento.</p>
+            </div>
+
+            <div class="player-summary">
+
+                <div>
+                    <strong id="player-count">--</strong>
+                    <span>Jugadores registrados</span>
+                </div>
+
+                <div>
+                    <strong id="average-score">--</strong>
+                    <span>Puntuación promedio</span>
+                </div>
+
+                <div>
+                    <strong id="top-player">--</strong>
+                    <span>Mejor puntuación</span>
+                </div>
+
+            </div>
+
+            <div class="ranking-panel panel">
+
+                <div class="ranking-heading">
+                    <h3>🏅 Clasificación de desempeño</h3>
+                    <span class="ranking-subtitle">
+                        Ranking interno
+                    </span>
+                </div>
+
+                <div id="ranking-container">
+                    <p>Cargando clasificación...</p>
+                </div>
+
+                <p class="score-disclaimer">
+                    La puntuación actual es provisional.
+                    Considera trofeos y donaciones; posteriormente
+                    incorporaremos el rendimiento en guerras y la actividad.
+                </p>
+
+            </div>
+
+
+            <!-- TABLA GENERAL -->
+
+            <div class="panel">
+
+                <div class="ranking-heading">
+                    <h3>Todos los integrantes</h3>
+                    <span id="member-total">0 jugadores</span>
+                </div>
+
+                <div id="members-container">
+                    <p>Cargando jugadores...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             GUERRAS
+        =========================================== -->
+
+        <section id="wars" class="section">
+
+            <div class="section-heading">
+                <p class="eyebrow">COMPETENCIA</p>
+                <h2>Guerras del clan</h2>
+                <p>El historial competitivo de GOLDEN BOYS.</p>
+            </div>
+
+            <div class="war-panel panel">
+
+                <div class="war-icon">⚔️</div>
+
+                <h3>Centro de guerras</h3>
+
+                <p id="war-status">
+                    La conexión con los datos de guerras
+                    se incorporará en la siguiente etapa.
+                </p>
+
+                <div class="war-information">
+                    <span>Estado: </span>
+                    <strong>Información pendiente</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             NOTICIAS
+        =========================================== -->
+
+        <section id="news" class="section">
+
+            <div class="section-heading">
+                <p class="eyebrow">COMUNICADOS OFICIALES</p>
+                <h2>Noticias del clan</h2>
+                <p>Últimas novedades de nuestra comunidad.</p>
+            </div>
+
+            <div id="news-container" class="news-grid">
+
+                <article class="news-card featured-news">
+
+                    <div class="news-image">
+                        <span>🏰</span>
+                    </div>
+
+                    <div class="news-content">
+
+                        <span class="news-category">
+                            ANUNCIO OFICIAL
+                        </span>
+
+                        <h3>¡GOLDEN BOYS ya tiene página web!</h3>
+
+                        <p class="news-date">
+                            21 de diciembre de 2026
+                        </p>
+
+                        <p>
+                            ¡Seguimos creciendo! GOLDEN BOYS ya cuenta
+                            con su propia página web oficial.
+
+                            Desde ahora podrás consultar información
+                            del clan, estadísticas de nuestros jugadores,
+                            resultados de guerras y próximas novedades.
+
+                            ¡Bienvenidos a nuestra casa!
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
         </section>
 
     </main>
 
+
+    <!-- ==========================================
+         PIE DE PAGINA
+    =========================================== -->
+
     <footer>
-        GOLDEN BOYS © 2026 · Clash of Clans
+
+        <div class="footer-brand">
+            GOLDEN <span>BOYS</span>
+        </div>
+
+        <p>La unión hace la fuerza.</p>
+
+        <p class="footer-copy">
+            GOLDEN BOYS © 2026 · Clash of Clans
+        </p>
+
+        <a
+            href="https://link.clashofclans.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Visitar Clash of Clans
+        </a>
+
     </footer>
 
-    <script>
-        // ==========================================
-        // CARGAR DATOS DEL CLAN
-        // ==========================================
 
+    <!-- ==========================================
+         SISTEMA DE DATOS
+    =========================================== -->
+
+    <script>
+
+        const CLAN_TAG = "#2CJ9COJPQ";
+
+        // Formatear números.
+        function formatNumber(value) {
+            return Number(value || 0).toLocaleString("es-CL");
+        }
+
+
+        // Obtener insignia según el rol.
+        function getRole(role) {
+
+            const roles = {
+                leader: {
+                    name: "Líder",
+                    icon: "👑",
+                    css: "leader"
+                },
+
+                coLeader: {
+                    name: "Colíder",
+                    icon: "🛡️",
+                    css: "coleader"
+                },
+
+                admin: {
+                    name: "Veterano",
+                    icon: "⚔️",
+                    css: "veteran"
+                },
+
+                member: {
+                    name: "Miembro",
+                    icon: "⚔️",
+                    css: "member"
+                }
+            };
+
+            return roles[role] || roles.member;
+        }
+
+
+        // Calcular puntuación provisional.
+        function calculateScore(player, maxTrophies, maxDonations) {
+
+            const trophies = Number(player.trophies || 0);
+            const donations = Number(player.donations || 0);
+
+            const trophyScore = maxTrophies > 0
+                ? (trophies / maxTrophies) * 60
+                : 0;
+
+            const donationScore = maxDonations > 0
+                ? (donations / maxDonations) * 40
+                : 0;
+
+            return Math.round(
+                trophyScore + donationScore
+            );
+        }
+
+
+        // Cargar información del clan.
         async function loadClanData() {
 
             try {
@@ -81,19 +386,34 @@
                 );
 
                 if (!response.ok) {
-                    throw new Error(
-                        "No se pudo cargar clan.json"
-                    );
+                    throw new Error("No se pudo cargar clan.json");
                 }
 
                 const clan = await response.json();
 
-                // ==========================================
-                // INFORMACION GENERAL
-                // ==========================================
+                if (!clan || !Array.isArray(clan.memberList)) {
+                    throw new Error("Datos de jugadores no disponibles.");
+                }
+
+
+                // ==================================
+                // INFORMACION DEL CLAN
+                // ==================================
 
                 document.getElementById("clan-tag").textContent =
-                    clan.tag || "#2CJ9COJPQ";
+                    clan.tag || CLAN_TAG;
+
+                document.getElementById("clan-level").textContent =
+                    clan.clanLevel ?? "--";
+
+                document.getElementById("clan-trophies").textContent =
+                    formatNumber(clan.clanPoints);
+
+                document.getElementById("clan-members").textContent =
+                    (clan.members ?? clan.memberList.length) + "/50";
+
+                document.getElementById("clan-capital").textContent =
+                    clan.clanCapital?.capitalHallLevel ?? "--";
 
                 document.getElementById("clan-description").textContent =
                     clan.description || "¡Bienvenidos a GOLDEN BOYS!";
@@ -103,88 +423,179 @@
                     ? "📍 " + clan.location.name
                     : "";
 
-                document.getElementById("clan-level").textContent =
-                    clan.clanLevel ?? "--";
 
-                document.getElementById("clan-trophies").textContent =
-                    Number(clan.clanPoints || 0).toLocaleString("es-CL");
+                // Escudo oficial.
+                const badge = document.getElementById("clan-badge");
 
-                document.getElementById("clan-members").textContent =
-                    clan.members ?? "--";
+                const badgeUrl =
+                    clan.badgeUrls?.medium ||
+                    clan.badgeUrls?.large ||
+                    clan.badgeUrls?.small;
 
-                document.getElementById("clan-capital").textContent =
-                    clan.clanCapital?.capitalHallLevel ?? "--";
+                if (badgeUrl) {
+                    badge.src = badgeUrl;
+                    badge.style.display = "block";
+                }
 
-                // ==========================================
-                // LISTA DE JUGADORES
-                // ==========================================
 
-                const container = document.getElementById(
-                    "members-container"
-                );
+                // ==================================
+                // ORDENAR JUGADORES
+                // ==================================
 
-                container.replaceChildren();
+                const members = [...clan.memberList];
 
-                const members = Array.isArray(clan.memberList)
-                    ? [...clan.memberList]
-                    : [];
-
-                // Ordenar por clasificación del clan.
                 members.sort((a, b) => {
                     return (a.clanRank || 999) -
                            (b.clanRank || 999);
                 });
 
-                if (members.length === 0) {
 
-                    container.textContent =
-                        "No hay jugadores disponibles.";
+                const maxTrophies = Math.max(
+                    1,
+                    ...members.map(p => Number(p.trophies || 0))
+                );
 
-                    return;
-                }
+                const maxDonations = Math.max(
+                    1,
+                    ...members.map(p => Number(p.donations || 0))
+                );
+
+
+                // Crear puntuaciones.
+                const scoredMembers = members.map(player => ({
+                    ...player,
+                    performanceScore: calculateScore(
+                        player,
+                        maxTrophies,
+                        maxDonations
+                    )
+                }));
+
+
+                // ==================================
+                // RESUMEN DE JUGADORES
+                // ==================================
+
+                const averageScore = scoredMembers.length
+                    ? Math.round(
+                        scoredMembers.reduce(
+                            (sum, p) => sum + p.performanceScore, 0
+                        ) / scoredMembers.length
+                    )
+                    : 0;
+
+                const bestPlayer = [...scoredMembers].sort(
+                    (a, b) => b.performanceScore - a.performanceScore
+                )[0];
+
+                document.getElementById("player-count").textContent =
+                    scoredMembers.length;
+
+                document.getElementById("average-score").textContent =
+                    averageScore + "/100";
+
+                document.getElementById("top-player").textContent =
+                    bestPlayer?.name || "--";
+
+                document.getElementById("member-total").textContent =
+                    scoredMembers.length + " jugadores";
+
+
+                // ==================================
+                // CLASIFICACION
+                // ==================================
+
+                const ranking = [...scoredMembers].sort(
+                    (a, b) => b.performanceScore - a.performanceScore
+                );
+
+                const rankingContainer =
+                    document.getElementById("ranking-container");
+
+                rankingContainer.replaceChildren();
+
+                ranking.forEach((player, index) => {
+
+                    const role = getRole(player.role);
+
+                    const item = document.createElement("div");
+                    item.className = "ranking-item";
+
+                    const position = document.createElement("span");
+                    position.className = "ranking-position";
+                    position.textContent = "#" + (index + 1);
+
+                    const name = document.createElement("div");
+                    name.className = "ranking-player";
+
+                    const playerName = document.createElement("strong");
+                    playerName.textContent = player.name || "Desconocido";
+
+                    const playerRole = document.createElement("small");
+                    playerRole.textContent = role.icon + " " + role.name;
+
+                    name.append(playerName, playerRole);
+
+                    const score = document.createElement("strong");
+                    score.className = "ranking-score";
+                    score.textContent =
+                        player.performanceScore + "/100";
+
+                    item.append(position, name, score);
+
+                    rankingContainer.appendChild(item);
+
+                });
+
+
+                // ==================================
+                // TABLA DE JUGADORES
+                // ==================================
+
+                const container =
+                    document.getElementById("members-container");
+
+                container.replaceChildren();
 
                 const table = document.createElement("table");
-
-                table.style.width = "100%";
-                table.style.borderCollapse = "collapse";
-
-                const header = document.createElement("thead");
+                const thead = document.createElement("thead");
                 const headerRow = document.createElement("tr");
 
-                const columns = [
-                    "#",
+                [
+                    "Pos.",
                     "Jugador",
+                    "Rol",
                     "Ayuntamiento",
                     "Trofeos",
-                    "Donaciones"
-                ];
-
-                columns.forEach(column => {
+                    "Donaciones",
+                    "Puntuación"
+                ].forEach(label => {
 
                     const th = document.createElement("th");
-
-                    th.textContent = column;
-                    th.style.padding = "10px 5px";
-
+                    th.textContent = label;
                     headerRow.appendChild(th);
 
                 });
 
-                header.appendChild(headerRow);
-                table.appendChild(header);
+                thead.appendChild(headerRow);
+                table.appendChild(thead);
 
                 const tbody = document.createElement("tbody");
 
-                members.forEach((player, index) => {
+                scoredMembers.forEach((player, index) => {
 
                     const row = document.createElement("tr");
+
+                    const role = getRole(player.role);
 
                     const values = [
                         player.clanRank || index + 1,
                         player.name || "Desconocido",
-                        player.townHallLevel ?? "--",
-                        Number(player.trophies || 0).toLocaleString("es-CL"),
-                        Number(player.donations || 0).toLocaleString("es-CL")
+                        role.icon + " " + role.name,
+                        "TH " + (player.townHallLevel ?? "--"),
+                        formatNumber(player.trophies),
+                        formatNumber(player.donations),
+                        player.performanceScore + "/100"
                     ];
 
                     values.forEach((value, columnIndex) => {
@@ -192,19 +603,22 @@
                         const cell = document.createElement("td");
 
                         cell.textContent = value;
-                        cell.style.padding = "10px 5px";
-                        cell.style.textAlign = "center";
 
                         if (columnIndex === 1) {
-                            cell.style.textAlign = "left";
+                            cell.className = "player-name-cell";
+                        }
+
+                        if (columnIndex === 2) {
+                            cell.className = "role-" + role.css;
+                        }
+
+                        if (columnIndex === 6) {
+                            cell.className = "score-cell";
                         }
 
                         row.appendChild(cell);
 
                     });
-
-                    row.style.borderBottom =
-                        "1px solid rgba(255,255,255,0.15)";
 
                     tbody.appendChild(row);
 
@@ -213,29 +627,35 @@
                 table.appendChild(tbody);
                 container.appendChild(table);
 
-                // ==========================================
-                // FECHA DE ACTUALIZACION
-                // ==========================================
+
+                // ==================================
+                // ACTUALIZACION
+                // ==================================
 
                 document.getElementById("last-update").textContent =
-                    "Datos cargados correctamente.";
+                    "✓ Datos actualizados desde Clash of Clans";
 
-                console.log("Clan cargado correctamente:", clan.name);
+                console.log("GOLDEN BOYS cargado:", clan);
 
             } catch (error) {
 
-                console.error("Error cargando el clan:", error);
+                console.error("Error:", error);
 
-                document.getElementById(
-                    "members-container"
-                ).textContent =
-                    "No se pudieron cargar los jugadores. Intenta más tarde.";
+                document.getElementById("last-update").textContent =
+                    "No se pudieron cargar los datos del clan.";
+
+                document.getElementById("members-container").textContent =
+                    "Error al cargar los jugadores.";
+
+                document.getElementById("ranking-container").textContent =
+                    "Clasificación no disponible.";
 
             }
 
         }
 
-        // Ejecutar al cargar la página.
+
+        // Iniciar página.
         loadClanData();
 
     </script>
